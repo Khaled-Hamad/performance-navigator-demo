@@ -1,0 +1,31 @@
+{% extends "base.html" %}{% load static scorecard_display %}
+{% block extra_head %}<script nonce="{{ request.csp_nonce }}" defer src="{% static 'vendor/echarts.min.js' %}"></script>{% endblock %}
+{% block content %}
+<header class="workspace-heading"><p class="eyebrow">Scheduling · {{ days|length }} day{{ days|length|pluralize }}</p><h1>Schedule planner</h1><p class="subtle">Manage shifts and planned work. Changes are not attendance records.</p></header>
+<nav class="filters" aria-label="Schedule views">{% for key, label in views %}<a href="{% querystring view=key format=None %}"{% if view == key %} aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}</nav>
+<nav class="filters" aria-label="Schedule dates"><a href="{% querystring date=window.previous|date:'Y-m-d' format=None %}">Previous</a><a href="{% querystring date=None format=None %}">Current dates</a><a href="{% querystring date=window.next|date:'Y-m-d' format=None %}">Next</a><a href="{% querystring format='csv' %}">Export visible schedule CSV</a></nav>
+<form class="filters" method="get">{{ filters.as_p }}<button>View schedule</button></form>
+{% if editable %}<section class="card"><h2>Weekly actions</h2><form method="post">{% csrf_token %}{{ form.as_p }}<button>Apply to week</button></form><p>Fill creates only missing days. Existing manual, imported and approved-leave days are preserved. Publish queues F8; its result appears below after the worker finishes.</p>{% if can_import %}<p><a href="/console/admin/imports?kind=schedules">Import schedules with preview (Ops Admin)</a></p>{% endif %}</section>{% else %}<p class="badge">Read-only · Leave reasons are masked as Away</p>{% endif %}
+<section class="card schedule-board"><h2>Schedule from {{ start|date:"j M Y" }}</h2><p>{% if editable %}Select a cell to edit availability, shift, hours and notes. {% endif %}Default shifts apply where no shift is set.</p>
+<div class="table-scroll" role="region" aria-label="Schedule grid" tabindex="0">
+<table class="schedule" aria-label="Engineer schedule grid"><thead><tr><th scope="col">Engineer</th>{% for day in days %}<th scope="col">{{ day|date:"D" }}<br>{{ day|date:"j M" }}</th>{% endfor %}</tr></thead><tbody>
+{% for row in rows %}
+<tr><th scope="row"><a href="/console/engineers/{{ row.engineer.pk }}">{{ row.engineer.full_name }}</a><br><small>{{ row.engineer.team.time_zone }}</small></th>
+{% for cell in row.cells %}<td>
+{% if cell.visible %}
+{% if editable %}
+<a class="cell" data-hx-boost="true" data-hx-target="#planner-editor" data-hx-select="#schedule-cell-form" data-hx-push-url="false"
+   href="/console/calendar/cell?engineer={{ row.engineer.pk }}&amp;date={{ cell.date|date:'Y-m-d' }}&amp;origin=planner&amp;team={{ selected_team.pk }}&amp;view={{ view }}&amp;anchor={{ anchor|date:'Y-m-d' }}"
+   aria-label="Edit {{ row.engineer.full_name }}, {{ cell.date|date:'j M Y' }}: {{ cell.label|kpi_label }}">{% endif %}
+{% include "components/schedule_status.html" with label=cell.label only %}
+{% if editable %}</a>{% endif %}
+<div>{{ cell.hours|metric:"hours" }}</div><small>{{ cell.shift|default:"No shift" }}<br>{{ cell.source }}</small>
+{% if editable and cell.notes %}<p>{{ cell.notes }}</p>{% endif %}
+{% else %}<span role="img" aria-label="Not leave or a holiday">—</span>{% endif %}
+</td>{% endfor %}</tr>
+{% empty %}<tr><td colspan="{{ days|length|add:'1' }}">No engineers match this view.</td></tr>{% endfor %}</tbody></table></div></section>
+{% if editable %}<aside class="card" id="planner-editor" aria-live="polite"><h2>Day editor</h2><p>Select a schedule cell to edit it here.</p></aside>{% endif %}
+<section class="card"><h2>Availability distribution</h2><p>{{ rows|length }} engineer{{ rows|length|pluralize }} across {{ days|length }} displayed date{{ days|length|pluralize }}; values count engineer-days.{% if view == 'away' %} Only leave, training and holidays are included.{% endif %}</p><div class="trend-chart" data-chart="availability" role="img" aria-label="Availability distribution; exact counts follow"></div><details open><summary>Show as table</summary><table><thead><tr><th>Availability</th><th>Engineer-days</th></tr></thead><tbody>{% for row in availability %}<tr><th>{{ row.name|kpi_label }}</th><td>{{ row.value }}</td></tr>{% empty %}<tr><td colspan="2">No availability in this view.</td></tr>{% endfor %}</tbody></table></details></section>
+<section class="card table-scroll"><h2>Recent publications</h2><p>These are queue/worker outcomes, not proof of receipt on an external device.</p><table><thead><tr><th>Team</th><th>Week</th><th>Status</th><th>Finished</th><th>Result</th></tr></thead><tbody>{% for run in publications %}<tr><th>{{ run.team.name }}</th><td>{{ run.run_date }}</td><td>{{ run.get_status_display }}</td><td>{{ run.finished_at|default:"Not finished" }}</td><td>{% if run.status == 'succeeded' %}{{ run.summary.queued|default:0 }} queued · {{ run.summary.skipped|default:0 }} skipped · {{ run.summary.already_queued|default:0 }} already queued{% elif run.error_id %}Error {{ run.error_id }}{% else %}Waiting for worker{% endif %}</td></tr>{% empty %}<tr><td colspan="5">No publication runs in this scope.</td></tr>{% endfor %}</tbody></table></section>
+{{ availability|json_script:"availability-data" }}
+{% endblock %}

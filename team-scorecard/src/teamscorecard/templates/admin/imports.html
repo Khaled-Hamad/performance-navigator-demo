@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block content %}
+<h1>Imports & exports</h1><section class="card"><h2>CSV import</h2>
+<p>Preview validates every row. Confirm imports only error-free batches, once, in one transaction. Existing rows changed after preview are refused. Approved-leave overrides need explicit confirmation.</p>
+<p>Templates: {% for kind in kinds %}<a href="?template={{ kind }}">{{ kind }}</a> {% endfor %}</p>
+<form method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.as_p }}<button>Preview CSV</button></form></section>
+{% if batch %}<section class="card table-scroll"><h2>Preview: {{ batch.rows_ok }} valid · {{ batch.rows_failed }} errors</h2>
+{% for error in batch.errors %}<p class="message">Row {{ error.row }}: {{ error.error }}</p>{% endfor %}
+{% if preview_rows %}<p>Showing the first {{ preview_rows|length }} valid rows. All {{ batch.rows_ok }} valid rows are included when confirmed.</p>
+<table><thead><tr><th>CSV row</th>{% for name in preview_columns %}<th>{{ name }}</th>{% endfor %}<th>Warning</th></tr></thead><tbody>
+{% for row in preview_rows %}<tr><th>{{ row.number }}</th>{% for value in row.values %}<td>{{ value }}</td>{% endfor %}<td>{% if row.leave_override %}Overrides approved leave{% else %}None{% endif %}</td></tr>{% endfor %}
+</tbody></table>{% endif %}
+{% if not batch.rows_failed and batch.rows_ok %}<form method="post" data-confirm="Apply this entire import batch?">{% csrf_token %}
+{% if leave_overrides %}<p class="message">{{ leave_overrides }} row{{ leave_overrides|pluralize }} override approved leave.</p><label><input type="checkbox" name="confirm_leave_override" required> I explicitly confirm overriding these approved-leave schedule days.</label>{% endif %}
+<button name="confirm" value="{{ batch.pk }}">Confirm import</button></form>{% endif %}</section>{% endif %}
+<section class="card"><h2>Reference export / import</h2><p>Use the audited headless command <code>tsc_reference export|import filename.json</code> for staging-to-production reference transfer. List pages export scoped, formula-safe CSV.</p>
+<h2>Recent batches</h2>{% for row in history %}<p>{{ row.created_at }} · {{ row.kind }} · {{ row.rows_ok }} valid · {{ row.rows_failed }} failed · {{ row.state }}</p>{% endfor %}</section>
+{% endblock %}

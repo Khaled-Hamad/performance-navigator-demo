@@ -1,0 +1,4 @@
+/.gitattributes text eol=lf
+/README.md text eol=lf
+/docs/** text eol=lf
+/navigator-next/** text eol=lf

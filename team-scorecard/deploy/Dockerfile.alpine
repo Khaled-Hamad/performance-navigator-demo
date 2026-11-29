@@ -1,0 +1,25 @@
+ARG POSTGRES_IMAGE
+FROM ${POSTGRES_IMAGE} AS backup-build
+USER root
+RUN apk add --no-cache build-base meson ninja pkgconf py3-yaml bzip2-dev libxml2-dev lz4-dev openssl-dev zlib-dev zstd-dev libssh2-dev
+COPY ci/pgbackrest-2.60.0.tar.gz /tmp/pgbackrest.tar.gz
+RUN printf '%s  %s\n' '7409309d5b69365ecc21f3f9c377056a6a4cdc327ce062e41354a442989d22d0' /tmp/pgbackrest.tar.gz | sha256sum -c - \
+    && mkdir /tmp/source \
+    && tar -xzf /tmp/pgbackrest.tar.gz --strip-components=1 -C /tmp/source \
+    && PKG_CONFIG_PATH=/usr/local/lib/pkgconfig meson setup /tmp/source/build /tmp/source --buildtype=release --prefix=/usr/local \
+    && ninja -C /tmp/source/build \
+    && DESTDIR=/opt/pgbackrest ninja -C /tmp/source/build install
+FROM ${POSTGRES_IMAGE}
+USER root
+RUN apk upgrade --no-cache \
+    && apk add --no-cache so:libbz2.so.1 so:libxml2.so.2 so:liblz4.so.1 so:libcrypto.so.3 so:libssl.so.3 so:libz.so.1 so:libzstd.so.1 so:libssh2.so.1 \
+    && rm -f /usr/local/bin/gosu \
+    && mkdir -p /var/run/pgbackrest /run/teamscorecard-backup \
+    && chown postgres:postgres /var/run/pgbackrest /run/teamscorecard-backup
+COPY --from=backup-build /opt/pgbackrest/usr/local/bin/pgbackrest /usr/local/bin/pgbackrest
+COPY --from=backup-build /tmp/source/LICENSE /usr/local/share/licenses/pgbackrest/LICENSE
+COPY deploy/backup-loop.sh /usr/local/bin/tsc-backup-loop.sh
+COPY deploy/pgbackrest-command.sh /usr/local/bin/tsc-pgbackrest
+RUN chmod 0555 /usr/local/bin/tsc-backup-loop.sh /usr/local/bin/tsc-pgbackrest
+USER postgres
+HEALTHCHECK --interval=10s --timeout=5s --retries=10 CMD pg_isready -h 127.0.0.1 -U postgres -d teamscorecard

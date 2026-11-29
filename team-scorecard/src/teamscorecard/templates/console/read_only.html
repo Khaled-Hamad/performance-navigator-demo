@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% load scorecard_display %}
+{% block content %}<h1>{{ title }}</h1>{% if record_navigation %}{% include "console/record_navigation.html" %}{% endif %}<section class="card"><p class="badge">Read-only</p><dl>{% for field, value in details %}<dt>{{ field|kpi_label }}</dt><dd>{{ value|default_if_none:"—" }}</dd>{% endfor %}</dl></section>{% endblock %}

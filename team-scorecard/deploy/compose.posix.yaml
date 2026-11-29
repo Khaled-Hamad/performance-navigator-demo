@@ -1,0 +1,9 @@
+services:
+  db:
+    volumes:
+      - ${BACKUP_DAILY_REPOSITORY:?Mount independent encrypted daily backup storage}:/var/lib/pgbackrest/daily
+      - ${BACKUP_MONTHLY_REPOSITORY:?Mount independent encrypted monthly backup storage}:/var/lib/pgbackrest/monthly
+  physical-backup:
+    volumes:
+      - ${BACKUP_DAILY_REPOSITORY:?Mount independent encrypted daily backup storage}:/var/lib/pgbackrest/daily
+      - ${BACKUP_MONTHLY_REPOSITORY:?Mount independent encrypted monthly backup storage}:/var/lib/pgbackrest/monthly

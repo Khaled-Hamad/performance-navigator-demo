@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}<h1>My settings</h1>
+<nav class="card more-navigation" aria-label="More navigation"><h2>More screens</h2>
+  {% include "components/nav_groups.html" with groups=nav_groups only %}
+</nav>
+<div class="two-column settings-panels">
+  <section class="card"><h2>Account security</h2><p><a href="/accounts/2fa/">Manage passkeys, authenticator and recovery codes</a></p><p><a href="/accounts/sessions/">Active sessions</a></p><form method="post" data-confirm="Sign out on every device?">{% csrf_token %}<input type="hidden" name="action" value="signout_all"><button class="secondary">Sign out everywhere</button></form></section>
+  <section class="card"><h2>Notifications on this device</h2><p class="subtle">Push is opt-in. Email fallback remains available through your team channel settings.</p>{% if push_key %}{{ push_key|json_script:"push-key" }}<button type="button" id="enable-push">Enable push on this device</button><p id="push-result" role="status"></p>{% else %}<p>Ask Ops to configure Web Push before enabling this device.</p>{% endif %}<form method="post">{% csrf_token %}<input type="hidden" name="action" value="delete_push"><button class="secondary">Remove push subscriptions</button></form></section>
+</div>
+{% if has_engineer_profile %}<section class="card"><h2>Your information</h2><p class="subtle">Download your records and coaching notes explicitly shared with you. Private manager notes are excluded.</p><form method="post" action="/my/settings/export">{% csrf_token %}<button>Download my data (JSON)</button></form></section>{% endif %}
+{% endblock %}

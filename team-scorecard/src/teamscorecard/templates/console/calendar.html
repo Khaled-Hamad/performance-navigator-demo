@@ -1,0 +1,33 @@
+{% extends "base.html" %}{% load scorecard_display %}{% block content %}
+<header class="workspace-heading"><p class="eyebrow">Scheduling</p>
+<div class="page-heading"><div><h1>Team schedule</h1><p class="subtle">A two-week view of planned availability and team staffing.</p></div>
+{% if is_reviewer or is_analyst %}<a href="/console/schedule{% if selected_team %}?team={{ selected_team.pk }}{% endif %}" class="button secondary">Schedule planner</a>{% endif %}</div></header>
+<section class="card schedule-board" aria-labelledby="schedule-window-heading">
+<div class="card-heading"><h2 id="schedule-window-heading">{{ days|first|date:"j M" }} – {{ days|last|date:"j M Y" }}</h2><span class="badge">{{ selected_team.name|default:"All teams" }}</span></div>
+<nav class="filters" aria-label="Schedule weeks"><a class="button secondary" href="{% querystring date=window.previous|date:'Y-m-d' day=None %}">Previous two weeks</a><a class="button secondary" href="{% querystring date=None day=None %}">This week</a><a class="button secondary" href="{% querystring date=window.next|date:'Y-m-d' day=None %}">Next two weeks</a></nav>
+<form class="filters" method="get">{{ period_form.as_p }}<p><label for="schedule-team">Team</label><select name="team" id="schedule-team"><option value="">All teams</option>{% for team in teams %}<option value="{{ team.pk }}" {% if selected_team.pk == team.pk %}selected{% endif %}>{{ team.name }}</option>{% endfor %}</select></p><button>View schedule</button></form>
+<div class="schedule-key" role="group" aria-label="Availability key">
+  {% include "components/schedule_status.html" with label="office" only %}
+  {% include "components/schedule_status.html" with label="remote" only %}
+  {% include "components/schedule_status.html" with label="on_call" only %}
+  {% include "components/schedule_status.html" with label="training" only %}
+  {% include "components/schedule_status.html" with label="Away" only %}
+  {% include "components/schedule_status.html" with label="public_holiday" only %}
+  {% include "components/schedule_status.html" with label="off" only %}
+  {% include "components/schedule_status.html" with label="not_scheduled" only %}
+</div>
+<p class="subtle">Colleagues' leave reasons stay private. Select a day heading for its roster. Scroll the table to see more days.</p>
+<div class="table-scroll" role="region" aria-label="Two-week team schedule" tabindex="0"><table class="schedule"><thead><tr><th scope="col">Engineer</th>{% for day in days %}<th scope="col"{% if day == selected_day %} class="schedule-selected"{% endif %}><a href="{% querystring day=day|date:'Y-m-d' %}#roster-title"{% if day == selected_day %} aria-current="date"{% endif %}>{{ day|date:"D" }}<br>{{ day|date:"j M" }}</a></th>{% endfor %}</tr></thead><tbody>
+{% for row in rows %}<tr><th scope="row">{% if row.can_open %}<a href="/console/engineers/{{ row.engineer.pk }}">{{ row.engineer.full_name }}</a>{% else %}{{ row.engineer.full_name }}{% endif %}</th>
+  {% for cell in row.cells %}<td{% if cell.date == selected_day %} class="schedule-selected"{% endif %}>
+    {% if row.editable %}<a class="cell" data-hx-boost="true" data-hx-target="#calendar-editor" data-hx-select="#schedule-cell-form" data-hx-push-url="false"
+      href="/console/calendar/cell?engineer={{ row.engineer.pk }}&amp;date={{ cell.date|date:'Y-m-d' }}&amp;origin=calendar&amp;team={{ selected_team.pk }}&amp;anchor={{ anchor|date:'Y-m-d' }}"
+      aria-label="Edit {{ row.engineer.full_name }}, {{ cell.date|date:'j M Y' }}: {{ cell.label|kpi_label }}">{% endif %}
+    {% include "components/schedule_status.html" with label=cell.label only %}
+    {% if row.editable %}</a>{% endif %}
+  </td>{% endfor %}</tr>{% empty %}<tr><td colspan="{{ days|length|add:'1' }}">No engineers in this view.</td></tr>{% endfor %}
+{% for row in staffing %}<tr><th scope="row">{{ row.team.name }} staffing</th>{% for cell in row.cells %}<td{% if cell.below_minimum %} class="needs_support"{% endif %}>{{ cell.available }} / {{ cell.minimum }}{% if cell.below_minimum %}<br><small>Below minimum</small>{% endif %}{% if cell.estimate %}<br><small>Estimate</small>{% endif %}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div></section>
+{% if can_edit_calendar %}<section class="card" id="calendar-editor" aria-live="polite"><h2>Day editor</h2><p>Select a schedule cell to edit availability, planned hours and notes here.</p></section>{% endif %}
+{% if roster %}<section class="card" aria-labelledby="roster-title"><div class="card-heading"><h2 id="roster-title">Roster · {{ selected_day|date:"l, j F Y" }}</h2><a href="{% querystring day=None %}">Close roster</a></div>
+<h3>Staffing by team</h3>{% for row in day_staffing %}<p class="{% if row.staff.below_minimum %}needs_support{% endif %}">{{ row.team.name }}: {{ row.staff.available }} / {{ row.staff.minimum }} available{% if row.staff.estimate %} · Estimate{% endif %}</p>{% endfor %}
+<div class="grid">{% for group, people in roster.items %}<div><h3>{{ group|title }} · {{ people|length }}</h3>{% for person in people %}<div class="list-row"><span>{{ person.name }}</span>{% include "components/schedule_status.html" with label=person.availability only %}<span>{{ person.planned_hours|metric:"hours" }}</span></div>{% empty %}<p class="subtle">Nobody in this group.</p>{% endfor %}</div>{% endfor %}</div></section>{% endif %}{% endblock %}

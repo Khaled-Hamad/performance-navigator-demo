@@ -1,0 +1,7 @@
+{% load scorecard_display %}<div class="metrics">{% for key, kpi in kpis %}<section class="metric">
+<h2>{{ key|kpi_label }}</h2><div class="value">{{ kpi.value|metric:key }}</div>
+<div class="subtle">Target {% if kpi.target != None %}{% if kpi.direction == "higher_is_better" %}≥ {% elif kpi.direction == "lower_is_better" %}≤ {% endif %}{% endif %}{{ kpi.target|metric:key }}</div>
+{% with gauge=kpi|bullet %}{% if gauge %}<meter min="0" max="{{ gauge.max }}" low="{{ gauge.low }}" high="{{ gauge.high }}" optimum="{{ gauge.optimum }}" value="{{ gauge.value }}" aria-label="{{ key|kpi_label }} against target">{{ kpi.value|metric:key }}</meter>{% endif %}{% endwith %}
+{% if key == "csat" or key == "quality_audit" %}<div class="subtle">{{ score.quality_month|default:"No data" }}</div>{% endif %}
+<span class="badge {{ kpi.status }}">{{ kpi.status|default:"No data"|kpi_label }}</span>
+</section>{% endfor %}</div>

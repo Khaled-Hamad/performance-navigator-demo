@@ -1,0 +1,31 @@
+{% extends "base.html" %}{% load scorecard_display %}{% block content %}
+<header class="workspace-heading"><p class="eyebrow">Workspace</p><h1>My day</h1><p class="subtle">{{ engineer.team.name }} · {{ engineer.team.time_zone }}</p></header>
+{% if offer_push %}<section class="card"><h2>Turn on notifications on this device</h2><p>Your first submission is saved. Notifications are optional; your browser asks permission only when you choose to enable them.</p><a class="button secondary" href="/my/settings">Choose notification settings</a></section>{% endif %}
+<div class="dashboard-pair two-column">
+  <section class="card spotlight" aria-labelledby="day-heading">
+    <p class="eyebrow"><time datetime="{{ today|date:'Y-m-d' }}">{{ today|date:"l, j F Y" }}</time></p>
+    <div class="card-heading"><h2 id="day-heading">Today's work</h2><span class="badge {{ today_card.status }}">{{ today_card.label }}</span></div>
+    <p class="spotlight-value"><strong>{{ day.planned_hours|floatformat:"-2" }} hours</strong> planned</p>
+    <p>Record your cases and time while the details are fresh.</p>
+    <div class="actions"><a class="button" href="/my/log?date={{ today|date:'Y-m-d' }}">{{ today_card.action }}</a></div>
+  </section>
+  <nav class="card quick-actions" aria-label="My day shortcuts"><h2>Quick actions</h2>
+    <a href="/my/scorecard">{% include "components/nav_icon.html" with name="chart" only %}<span>View my scorecard</span></a>
+    <a href="/my/leave">{% include "components/nav_icon.html" with name="calendar" only %}<span>My schedule &amp; leave</span></a>
+    <a href="/team/schedule?team={{ engineer.team_id }}">{% include "components/nav_icon.html" with name="people" only %}<span>Open my team schedule</span></a>
+    <a href="/my/growth#check-ins">{% include "components/nav_icon.html" with name="book" only %}<span>Development &amp; shared check-ins</span></a>
+  </nav>
+</div>
+{% if log.review_comment %}<div class="message"><strong>Reviewer feedback</strong><br>{{ log.review_comment|linebreaksbr }}</div>{% endif %}
+<section class="metrics" aria-label="This week so far">
+  <div class="metric"><h2>Utilization to date</h2><div class="value">{{ score.values.utilization|metric:"utilization" }}</div><div class="subtle">Productive hours ÷ due-day capacity</div></div>
+  <div class="metric"><h2>Cases resolved</h2><div class="value">{{ score.values.cases_resolved|metric:"cases_resolved" }}</div><div class="subtle">Final logs this team week</div></div>
+  <div class="metric"><h2>Days logged</h2><div class="value">{{ score.totals.days_logged }} / {{ score.totals.days_scheduled }}</div><div class="subtle">In this week so far</div></div>
+</section>
+<div class="two-column"><div>
+<section class="card"><div class="card-heading"><h2>Your last seven days</h2><span class="subtle">Select a day to open its log</span></div><div class="week-strip">{% for cell in week %}<a href="/my/log?date={{ cell.day.date|date:'Y-m-d' }}"><span>{{ cell.day.date|date:"D" }}</span><strong>{{ cell.day.date|date:"j" }}</strong><span class="status-dot {{ cell.status }}" aria-hidden="true"></span><span>{{ cell.label }}</span></a>{% endfor %}</div></section>
+<section class="card"><h2>Earlier days to finish</h2>{% for cell in earlier %}<div class="list-row"><div><strong>{{ cell.day.date|date:"l, j M" }}</strong><div class="subtle">{{ cell.label }}</div></div><a href="/my/log?date={{ cell.day.date|date:'Y-m-d' }}">{{ cell.short_action }} →</a></div>{% empty %}<p class="subtle">You're up to date. Thanks for keeping the picture complete.</p>{% endfor %}</section>
+</div><aside>
+<section class="card"><h2>Next time off</h2>{% if next_holiday %}<p><strong>Next public holiday:</strong> {{ next_holiday.name }} · {{ next_holiday.date|date:"j M" }}{% if next_holiday.half_day %} · Half day{% endif %}</p>{% endif %}{% for leave in upcoming_leave %}<div class="list-row"><span>{{ leave.start_date|date:"j M" }} – {{ leave.end_date|date:"j M" }}</span><span class="badge">{{ leave.status }}</span></div>{% empty %}{% if not next_holiday %}<p class="subtle">Nothing planned yet.</p>{% endif %}{% endfor %}<a href="/my/leave">Plan your leave →</a></section>
+{% if is_reviewer %}<section class="card"><h2>Team review</h2><p>{{ review_log_count }} logs and {{ review_leave_count }} leave requests are waiting.</p><a href="/review">Open review queue →</a></section>{% endif %}
+</aside></div>{% endblock %}

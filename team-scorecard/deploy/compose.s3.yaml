@@ -1,0 +1,7 @@
+services:
+  db:
+    networks: [app, backup-egress]
+  physical-backup:
+    networks: [app, backup-egress]
+networks:
+  backup-egress: {}

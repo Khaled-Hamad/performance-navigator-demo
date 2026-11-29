@@ -1,0 +1,75 @@
+[project]
+name = "teamscorecard"
+version = "0.1.0"
+description = "Private, self-hosted workforce and performance tracker"
+requires-python = ">=3.12"
+dependencies = [
+  "django>=5.2,<5.3",
+  "django-allauth[mfa]==65.20.1",
+  "django-ninja==1.7.1",
+  "django-pghistory==3.9.2",
+  "psycopg[binary,pool]==3.3.6",
+  "procrastinate[django]==3.10.0",
+  "uvicorn==0.54.0",
+  "whitenoise==6.12.0",
+  "pywebpush==2.5.0",
+  "httpx==0.28.1",
+  "argon2-cffi>=25.1",
+  "python-json-logger>=3.3",
+  "tzdata>=2026.1",
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=8.4", "pytest-django>=4.11", "pytest-cov>=6.2",
+  "hypothesis>=6.140", "factory-boy>=3.3", "time-machine>=2.19",
+  "selenium>=4.35", "ruff>=0.13", "mypy>=1.18", "django-stubs>=5.2,<5.3",
+  "bandit>=1.8", "pip-audit>=2.9", "cyclonedx-bom>=7", "semgrep==1.183.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.uv]
+override-dependencies = [
+  "mcp==1.30.0",
+  "opentelemetry-api==1.45.2",
+  "opentelemetry-sdk==1.45.2",
+  "opentelemetry-exporter-otlp-proto-http==1.45.2",
+  "opentelemetry-instrumentation-requests==0.66b2",
+  "opentelemetry-instrumentation-threading==0.66b2",
+  "wcmatch==11.2",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/teamscorecard"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "teamscorecard.core.settings"
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = ["e2e: real Firefox browser tests", "load: full-size performance acceptance"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
+
+[tool.mypy]
+plugins = ["mypy_django_plugin.main"]
+files = ["src/teamscorecard"]
+check_untyped_defs = true
+ignore_missing_imports = true
+
+[tool.django-stubs]
+django_settings_module = "teamscorecard.core.settings"
+
+[tool.coverage.run]
+branch = true
+source = ["teamscorecard"]
+omit = ["*/migrations/*"]

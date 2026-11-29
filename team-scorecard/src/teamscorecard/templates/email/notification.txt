@@ -1,0 +1,16 @@
+{{ title }}
+
+{{ body }}
+
+{{ link }}
+
+{% for section in sections %}{{ section.title }}
+{{ section.headers|join:" | " }}
+{% for row in section.rows %}{{ row|join:" | " }}
+{% empty %}{{ section.empty }}
+{% endfor %}
+{% endfor %}{% for item in links %}{{ item.label }}: {{ item.url }}
+{% endfor %}
+{{ supportive }}
+Why you get this: you're on {{ team }} in Team ScoreCard.
+Notification settings: {{ settings_link }}

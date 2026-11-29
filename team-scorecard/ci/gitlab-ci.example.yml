@@ -1,0 +1,9 @@
+stages: [acceptance]
+acceptance:
+  stage: acceptance
+  tags: [scorecard-acceptance]
+  script:
+    - make ci
+  artifacts:
+    when: always
+    paths: [artifacts/]

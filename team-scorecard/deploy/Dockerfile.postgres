@@ -1,0 +1,15 @@
+ARG POSTGRES_IMAGE
+FROM ${POSTGRES_IMAGE}
+ARG PGBACKREST_DEBIAN_VERSION
+USER root
+RUN apt-get update \
+    && apt-get install --no-install-recommends -y "pgbackrest=${PGBACKREST_DEBIAN_VERSION:?Pin the Debian pgBackRest package version}" \
+    && rm -rf /var/lib/apt/lists/* \
+    && rm -f /usr/local/bin/gosu \
+    && mkdir -p /var/run/pgbackrest /run/teamscorecard-backup \
+    && chown postgres:postgres /var/run/pgbackrest /run/teamscorecard-backup
+COPY deploy/backup-loop.sh /usr/local/bin/tsc-backup-loop.sh
+COPY deploy/pgbackrest-command.sh /usr/local/bin/tsc-pgbackrest
+RUN chmod 0555 /usr/local/bin/tsc-backup-loop.sh /usr/local/bin/tsc-pgbackrest
+USER postgres
+HEALTHCHECK --interval=10s --timeout=5s --retries=10 CMD pg_isready -h 127.0.0.1 -U postgres -d teamscorecard

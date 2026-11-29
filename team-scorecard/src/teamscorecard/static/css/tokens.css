@@ -1,0 +1,22 @@
+:root {
+  color-scheme: light;
+  --navy:#16243b; --navy-selected:#293b57; --navy-border:#354763;
+  --rail-text:#e2eaf5; --rail-muted:#b9c9de; --gold:#dec180;
+  --brand:#785717; --brand-soft:#f7ebd2; --action:var(--gold); --action-text:#172439;
+  --bg:#f1f4f8; --card:#ffffff; --border:#d4dde9;
+  --text:#172439; --muted:#485972; --neutral-bg:#e8edf4;
+  --good:#0B6A35; --good-bg:#DFF3E6; --warn:#7A4A00; --warn-bg:#FFF0D1;
+  --bad:#A4262C; --bad-bg:#FDE7E9; --remote:#0B4F8A; --remote-bg:#E1EDFB;
+  --training:#5B2A86; --training-bg:#EFE6FB;
+  --skill-0:#F1F3F5; --skill-1:#DCEBFA; --skill-2:#A9CDF2; --skill-3:#2A72B8; --skill-4:#0B4A86;
+  --on-brand:#ffffff; --on-skill:#ffffff; --focus:#785717;
+  font-family:system-ui,-apple-system,"Noto Sans","Liberation Sans",sans-serif;
+  font-size:16px;
+}
+@media(prefers-color-scheme:dark) {
+  :root {color-scheme:dark;--bg:#111b2b;--card:#202e43;--border:#3c4c66;--text:#f1f4f8;--muted:#bfcbdd;
+    --brand:#dec180;--brand-soft:#3b3325;--on-brand:#172439;--neutral-bg:#293950;
+    --good:#8CD5A6;--good-bg:#163E28;--warn:#FFD385;--warn-bg:#473511;--bad:#FFAAB0;--bad-bg:#4D242A;
+    --remote:#B4D7FA;--remote-bg:#17334F;--training:#D6B2FA;--training-bg:#36234D;--focus:var(--gold);
+    --skill-0:#263440;--skill-1:#29425C;--skill-2:#375D83}
+}

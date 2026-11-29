@@ -1,0 +1,10 @@
+{% for group in groups %}
+<div class="nav-group" role="group" aria-label="{{ group.title }}">
+  <p class="nav-section">{{ group.title }}</p>
+  {% for item in group.links %}
+  <a href="{{ item.href }}" aria-label="{{ item.label }}" title="{{ item.label }}"{% if item.current %} aria-current="page"{% endif %}>
+    {% include "components/nav_icon.html" with name=item.icon only %}<span class="nav-link-label">{{ item.label }}</span>
+  </a>
+  {% endfor %}
+</div>
+{% endfor %}

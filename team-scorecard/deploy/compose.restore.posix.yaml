@@ -1,0 +1,9 @@
+services:
+  restore:
+    volumes:
+      - ${BACKUP_DAILY_REPOSITORY:?Supply independent daily repository}:/var/lib/pgbackrest/daily:ro
+      - ${BACKUP_MONTHLY_REPOSITORY:?Supply independent monthly repository}:/var/lib/pgbackrest/monthly:ro
+  recovered-db:
+    volumes:
+      - ${BACKUP_DAILY_REPOSITORY:?Supply independent daily repository}:/var/lib/pgbackrest/daily:ro
+      - ${BACKUP_MONTHLY_REPOSITORY:?Supply independent monthly repository}:/var/lib/pgbackrest/monthly:ro

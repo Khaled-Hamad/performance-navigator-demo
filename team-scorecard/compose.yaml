@@ -1,0 +1,136 @@
+name: teamscorecard
+x-app: &app
+  image: ${TSC_IMAGE:?Set an immutable Team ScoreCard image digest}
+  env_file: ${APP_ENV_FILE:?Supply a runtime-only environment file without owner/admin credentials}
+  environment:
+    TSC_IMAGE: ${TSC_IMAGE:?Supply the immutable app digest}
+    TSC_POSTGRES_IMAGE: ${TSC_POSTGRES_IMAGE:?Supply the immutable database digest}
+    CADDY_IMAGE: ${CADDY_IMAGE:?Supply the immutable proxy digest}
+  user: "10001:10001"
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  tmpfs: ["/tmp:size=64m,noexec,nosuid"]
+  networks: [app, outbound]
+  volumes: [static:/app/staticfiles]
+  depends_on:
+    db: {condition: service_healthy}
+  restart: unless-stopped
+services:
+  db:
+    image: ${TSC_POSTGRES_IMAGE:?Set the immutable PostgreSQL 16 plus pgBackRest image digest}
+    user: postgres
+    environment:
+      POSTGRES_DB: teamscorecard
+      POSTGRES_PASSWORD: ${POSTGRES_ADMIN_PASSWORD:?Required}
+      TSC_OWNER_PASSWORD: ${DATABASE_OWNER_PASSWORD:?Required}
+      TSC_RUNTIME_PASSWORD: ${DATABASE_PASSWORD:?Required}
+    volumes:
+      - postgres:/var/lib/postgresql/data
+      - ./deploy/init-db.sh:/docker-entrypoint-initdb.d/10-scorecard.sh:ro
+      - ${PGBACKREST_CONFIG:?Supply the external mode-0600 pgBackRest configuration}:/etc/pgbackrest/pgbackrest.conf:ro
+      - postgres-socket:/var/run/postgresql
+      - backup-lock:/var/run/pgbackrest
+    networks: [app]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d teamscorecard"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+    security_opt: [no-new-privileges:true]
+    command:
+      - postgres
+      - -c
+      - timezone=UTC
+      - -c
+      - password_encryption=scram-sha-256
+      - -c
+      - track_commit_timestamp=on
+      - -c
+      - archive_mode=on
+      - -c
+      - archive_timeout=300
+      - -c
+      - archive_command=/usr/local/bin/tsc-pgbackrest --stanza=teamscorecard archive-push %p
+  physical-backup:
+    image: ${TSC_POSTGRES_IMAGE:?Set the immutable PostgreSQL plus pgBackRest image digest}
+    user: postgres
+    entrypoint: ["/bin/sh", "/usr/local/bin/tsc-backup-loop.sh"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs: ["/tmp:size=64m,noexec,nosuid"]
+    networks: [app]
+    volumes:
+      - postgres:/var/lib/postgresql/data:ro
+      - postgres-socket:/var/run/postgresql
+      - backup-lock:/var/run/pgbackrest
+      - backup-status:/run/teamscorecard-backup
+      - ${PGBACKREST_CONFIG:?Supply the external pgBackRest configuration}:/etc/pgbackrest/pgbackrest.conf:ro
+    depends_on:
+      db: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD-SHELL", "/usr/local/bin/tsc-pgbackrest --stanza=teamscorecard check && test -n \"$$(find /run/teamscorecard-backup/daily -mmin -1560 -print 2>/dev/null)\" && test -n \"$$(find /run/teamscorecard-backup/monthly -mmin -46080 -print 2>/dev/null)\""]
+      interval: 300s
+      timeout: 90s
+      retries: 3
+    restart: unless-stopped
+  migrate:
+    <<: *app
+    depends_on:
+      db: {condition: service_healthy}
+      physical-backup: {condition: service_healthy}
+    environment:
+      DATABASE_URL: ${MIGRATION_DATABASE_URL:?Supply the owner migration connection}
+    command: ["python", "manage.py", "tsc_bootstrap", "--update"]
+    restart: "no"
+  web:
+    <<: *app
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      static: {condition: service_completed_successfully}
+      physical-backup: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen(urllib.request.Request('http://127.0.0.1:8000/healthz', headers={'X-Forwarded-Proto':'https'}))"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+  static:
+    <<: *app
+    command: ["python", "manage.py", "collectstatic", "--noinput"]
+    restart: "no"
+  worker:
+    <<: *app
+    command: ["python", "manage.py", "procrastinate", "worker"]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      physical-backup: {condition: service_healthy}
+  caddy:
+    image: ${CADDY_IMAGE:?Set a Caddy image digest}
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN:?Supply the public domain}
+    ports: ["80:80", "443:443", "443:443/udp"]
+    networks: [outbound]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    security_opt: [no-new-privileges:true]
+    depends_on: [web]
+    restart: unless-stopped
+volumes:
+  postgres:
+  static:
+  caddy-data:
+  caddy-config:
+  postgres-socket:
+  backup-lock:
+  backup-status:
+networks:
+  app: {internal: true}
+  outbound:

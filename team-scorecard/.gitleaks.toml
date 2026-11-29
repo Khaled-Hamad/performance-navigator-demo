@@ -1,0 +1,18 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Installed third-party tools and reproducible caches, not project deliverables"
+paths = [
+  '''(^|[\\/])\.venv([\\/]|$)''',
+  '''(^|[\\/])\.tools([\\/]|$)''',
+  '''(^|[\\/])(__pycache__|\.pytest_cache|\.hypothesis|\.mypy_cache|\.ruff_cache|staticfiles)([\\/]|$)''',
+]
+
+[[allowlists]]
+description = "Verified public CPython signing fingerprint in raw Trivy image metadata, never credentials or source"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "match"
+paths = ['''(^|[\\/])artifacts[\\/]trivy-[^\\/]+\.json$''']
+regexes = ['''\bGPG_KEY=(?:7169605F)(?:62C75135)(?:6D054A26)(?:A821E680)(?:E5FA6305)\b''']

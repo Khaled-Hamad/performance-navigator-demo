@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% load scorecard_display tz %}{% block content %}
+<header class="workspace-heading"><p class="eyebrow">Scheduling</p>
+  <div class="page-heading"><div><h1>My schedule &amp; leave</h1><p class="subtle">{{ engineer.team.get_work_week_display }} · {{ engineer.team.time_zone }}</p></div>
+  <a class="button" href="#request-time-off">Request time off</a></div>
+</header>
+{% include "components/schedule_table.html" %}
+<section id="request-time-off" class="card leave-request-card"><div class="card-heading"><div><h2>Request leave</h2><p class="subtle">Choose the leave type and dates. A reviewer will decide your request.</p></div></div>
+<form id="leave-request-form" method="post" data-hx-get="/my/leave/preview" data-hx-trigger="change delay:200ms" data-hx-params="start_date,end_date" data-hx-target="#leave-working-days" data-hx-swap="outerHTML" data-hx-sync="this:replace">
+{% csrf_token %}{{ form.non_field_errors }}
+<fieldset><legend>Leave type</legend><div class="choice-chips">{% for choice in form.leave_type %}<label>{{ choice.tag }} {{ choice.choice_label }}</label>{% endfor %}</div>{{ form.leave_type.errors }}</fieldset>
+{% include "myday/leave_calendar.html" %}
+<div class="fields-grid"><p>{{ form.start_date.label_tag }}{{ form.start_date }}{{ form.start_date.errors }}</p><p>{{ form.end_date.label_tag }}{{ form.end_date }}{{ form.end_date.errors }}</p></div>
+<div id="leave-working-days" aria-live="polite">Choose dates to see the working-day count.</div>
+<p class="subtle">Only Sick and Casual / emergency can start before today. Pending or approved requests cannot overlap. Off days do not count.</p>
+<button id="leave-send" type="submit">Send request</button></form></section>
+<section class="card"><h2>Your requests</h2>{% for leave in requests %}<div class="list-row"><div><strong>{{ leave.get_leave_type_display }}</strong> · {{ leave.start_date }} – {{ leave.end_date }}<div class="subtle">{{ leave.working_days }} working days · {{ leave.decision_comment }}</div></div><span class="badge {{ leave.status }}">{{ leave.status }}</span>{% if leave.status == "requested" %}<form method="post" action="/my/leave/{{ leave.pk }}/cancel" data-confirm="Cancel this pending leave request?">{% csrf_token %}<input type="hidden" name="version" value="{{ leave.version }}"><input type="hidden" name="action" value="cancel"><button class="secondary">Cancel</button></form>{% endif %}</div>{% empty %}<p class="empty">No requests yet.</p>{% endfor %}</section>{% endblock %}

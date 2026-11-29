@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}<div class="eyebrow">Team ScoreCard</div><h1>{{ title }}</h1>{% if record_navigation %}{% include "console/record_navigation.html" %}{% endif %}{% if return_url %}<p><a href="{{ return_url }}">Back</a></p>{% endif %}{% if explanation %}<p role="note">{{ explanation }}</p>{% endif %}<section class="card">
+<form method="post" enctype="multipart/form-data">{% csrf_token %}{% if version %}<input type="hidden" name="version" value="{{ version }}">{% endif %}
+<fieldset {% if editable == False %}disabled{% endif %}>{{ form.as_p }}
+<button type="submit">{{ submit_label|default:"Save changes" }}</button></fieldset></form>
+</section>{% endblock %}

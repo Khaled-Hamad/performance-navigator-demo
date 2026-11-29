@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block content %}<h1>Configuration</h1><section class="card">{% for key, title in resources %}<div class="list-row"><a href="/console/config/{{ key }}">{{ title }}</a></div>{% endfor %}</section>{% endblock %}

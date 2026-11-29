@@ -1,0 +1,41 @@
+name: teamscorecard-restore-drill
+x-restore: &restore
+  image: ${TSC_POSTGRES_IMAGE:?Supply the verified PostgreSQL plus pgBackRest image digest}
+  user: postgres
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  network_mode: none
+  tmpfs: ["/tmp:size=64m,noexec,nosuid"]
+  volumes:
+    - restored-postgres:/var/lib/postgresql/data
+    - restore-lock:/var/run/pgbackrest
+    - restore-socket:/var/run/postgresql
+    - ${PGBACKREST_RESTORE_CONFIG:?Supply external decryption configuration with read-only repository credentials}:/etc/pgbackrest/pgbackrest.conf:ro
+services:
+  restore:
+    <<: *restore
+    entrypoint: ["/usr/local/bin/tsc-pgbackrest"]
+    command:
+      - --stanza=teamscorecard
+      - --repo=1
+      - --type=time
+      - --target=${RESTORE_TARGET:?Supply an explicit UTC PITR target timestamp}
+      - --target-action=pause
+      - restore
+    restart: "no"
+  recovered-db:
+    <<: *restore
+    depends_on:
+      restore: {condition: service_completed_successfully}
+    command: [postgres, "-c", "timezone=UTC", "-c", "listen_addresses=", "-c", "archive_mode=off"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "/var/run/postgresql", "-U", "postgres", "-d", "postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+    restart: "no"
+volumes:
+  restored-postgres:
+  restore-lock:
+  restore-socket:

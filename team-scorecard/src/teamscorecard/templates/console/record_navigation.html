@@ -1,0 +1,1 @@
+<nav class="tabs" aria-label="Record views"><a href="{% querystring record_tab="record" page=None %}" {% if request.GET.record_tab != "history" %}aria-current="page"{% endif %}>Record</a><a href="{% querystring record_tab="history" page=None %}" {% if request.GET.record_tab == "history" %}aria-current="page"{% endif %}>History</a></nav>

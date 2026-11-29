@@ -1,0 +1,3 @@
+# Acceptance evidence is bound to the exact source bytes across checkouts.
+* -text
+*.sh text eol=lf

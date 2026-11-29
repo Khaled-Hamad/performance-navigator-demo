@@ -1,0 +1,7 @@
+{% load scorecard_display %}<div id="day-preview" aria-live="polite">
+{% if errors %}<p>Check these values before saving:</p><ul class="errorlist">{% for error in errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
+<strong id="total-hours">{{ total|floatformat:2|default:"—" }}</strong> h total ·
+<strong id="productive-hours">{{ productive|floatformat:2|default:"—" }}</strong> h productive ·
+<strong id="utilization">{{ utilization_preview|metric:"utilization" }}</strong> utilization
+<span id="hours-warning">{% for warning in warnings %}{{ warning }} {% endfor %}</span>
+</div>

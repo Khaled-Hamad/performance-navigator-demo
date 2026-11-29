@@ -1,0 +1,10 @@
+{% load scorecard_display %}<section id="leave-calendar" aria-labelledby="leave-calendar-title">
+<nav class="filters" aria-label="Leave calendar months">
+{% if calendar.previous %}<a id="leave-calendar-previous" class="button secondary" href="/my/leave?month={{ calendar.previous|date:'Y-m-d' }}" data-hx-get="/my/leave?month={{ calendar.previous|date:'Y-m-d' }}" data-hx-target="#leave-calendar" data-hx-select="#leave-calendar" data-hx-swap="outerHTML">Previous month</a>{% endif %}
+<h3 id="leave-calendar-title">{{ calendar.month|date:"F Y" }}</h3>
+{% if calendar.next %}<a id="leave-calendar-next" class="button secondary" href="/my/leave?month={{ calendar.next|date:'Y-m-d' }}" data-hx-get="/my/leave?month={{ calendar.next|date:'Y-m-d' }}" data-hx-target="#leave-calendar" data-hx-select="#leave-calendar" data-hx-swap="outerHTML">Next month</a>{% endif %}</nav>
+<p id="leave-calendar-help" class="subtle">Choose the first day, then the last day. One choice is a single day; a third choice starts again. You can also type dates below.</p>
+<div class="table-scroll"><table class="leave-month" aria-describedby="leave-calendar-help"><thead><tr>{% for name in calendar.weekdays %}<th scope="col">{{ name }}</th>{% endfor %}</tr></thead><tbody>
+{% for week in calendar.weeks %}<tr>{% for cell in week %}<td>{% if cell %}<button type="button" class="secondary leave-date {{ cell.availability }} {{ cell.request_status }}" data-leave-date="{{ cell.date|date:'Y-m-d' }}" aria-label="{{ cell.date|date:'l, j F Y' }} · {{ cell.request_status|default:cell.availability|kpi_label }}" aria-pressed="false" {% if not cell.selectable %}disabled{% endif %}>{{ cell.date|date:"j" }}</button>{% endif %}</td>{% endfor %}</tr>{% endfor %}
+</tbody></table></div>
+<p class="subtle">Selected: blue · Approved: red · Pending: amber · Public holiday: purple · Off: grey.</p></section>

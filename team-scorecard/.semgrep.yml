@@ -1,0 +1,59 @@
+rules:
+  - id: no-dynamic-python-execution
+    languages: [python]
+    severity: ERROR
+    message: Do not execute dynamic Python text.
+    pattern-either:
+      - pattern: eval(...)
+      - pattern: exec(...)
+  - id: no-disabled-tls-verification
+    languages: [python]
+    severity: ERROR
+    message: Outbound TLS certificate verification must remain enabled.
+    pattern-either:
+      - pattern: requests.$METHOD(..., verify=False, ...)
+      - pattern: httpx.$METHOD(..., verify=False, ...)
+      - pattern: ssl._create_unverified_context(...)
+  - id: no-shell-subprocess
+    languages: [python]
+    severity: ERROR
+    message: Pass a fixed executable and argument list without a shell.
+    pattern-either:
+      - pattern: subprocess.$METHOD(..., shell=True, ...)
+      - pattern: os.system(...)
+      - pattern: os.popen(...)
+  - id: no-interpolated-sql
+    languages: [python]
+    severity: ERROR
+    message: SQL values must use driver parameters, not string interpolation.
+    pattern-either:
+      - pattern: $CURSOR.execute(f"...", ...)
+      - pattern: $CURSOR.execute("..." % $VALUES, ...)
+      - pattern: $CURSOR.execute("...".format(...), ...)
+      - pattern: $CURSOR.execute("..." + $VALUE, ...)
+  - id: no-csrf-exemption
+    languages: [python]
+    severity: ERROR
+    message: Unsafe application routes must retain CSRF protection.
+    pattern-either:
+      - pattern: |
+          @csrf_exempt
+          def $VIEW(...):
+            ...
+      - pattern: csrf_exempt($VIEW)
+  - id: rules-engine-no-orm
+    languages: [python]
+    severity: ERROR
+    message: Only rules/repository.py may import ORM dependencies.
+    paths:
+      include: ["**/rules/*.py"]
+      exclude: ["**/rules/repository.py"]
+    pattern-either:
+      - pattern: from django.db import $SYMBOL
+      - pattern: import django.db
+      - pattern: from teamscorecard.$APP.models import $SYMBOL
+  - id: no-manual-html-trust
+    languages: [python]
+    severity: ERROR
+    message: Escape user data with Django templates or format_html; do not mark it safe.
+    pattern: mark_safe(...)

@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block content %}
+<div class="page-heading"><h1>My skills</h1><a href="/my/growth" class="button secondary">My growth</a></div>
+{% if review_due_count %}<div class="message"><strong>Quarterly self-review due</strong> · {{ review_due_count }} skill{{ review_due_count|pluralize }} need{{ review_due_count|pluralize:"s," }} a fresh assessment this quarter.</div>{% endif %}
+{% regroup ratings by skill.area as areas %}{% for area in areas %}
+<section class="card"><h2>{{ area.grouper }}</h2>{% for rating in area.list %}
+<form class="list-row skill-assessment" method="post">{% csrf_token %}
+<input type="hidden" name="id" value="{{ rating.pk|default:'' }}"><input type="hidden" name="skill" value="{{ rating.skill_id }}"><input type="hidden" name="version" value="{{ rating.version }}">
+<h3>{{ rating.skill.name }}</h3>
+<p class="subtle">Validated: {{ rating.validated_level|default_if_none:"Not yet" }} · Target: {{ rating.target_level|default_if_none:"Not set" }} · Assessed: {{ rating.assessed_on|default:"Due" }}</p>
+<p class="subtle"><strong>Evidence:</strong> {{ rating.evidence|default:"Not recorded" }} <strong>Development action:</strong> {{ rating.development_action|default:"Not recorded" }}</p>
+<fieldset class="choice-chips"><legend>My level for {{ rating.skill.name }}</legend>{% for level, label in self_levels %}
+<label for="level-{{ rating.skill_id }}-{{ level }}"><input id="level-{{ rating.skill_id }}-{{ level }}" type="radio" name="self_level" value="{{ level }}" required{% if rating.self_level == level %} checked{% endif %}>{{ level }} {{ label }}</label>
+{% endfor %}</fieldset>
+<label><input type="checkbox" name="wants_to_grow"{% if rating.wants_to_grow %} checked{% endif %}> Wants to grow</label>
+<div class="actions"><button>Save</button><button type="reset" class="secondary">Undo</button></div>
+</form>{% endfor %}</section>{% empty %}<p>No active skills have been configured yet.</p>{% endfor %}{% endblock %}

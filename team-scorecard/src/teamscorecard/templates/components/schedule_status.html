@@ -1,0 +1,1 @@
+{% load scorecard_display %}<span class="schedule-status {{ label }}">{% if label == "office" %}<strong aria-hidden="true">O</strong> {% elif label == "remote" %}<strong aria-hidden="true">R</strong> {% elif label == "not_scheduled" %}<strong aria-hidden="true">NA</strong> {% endif %}{{ label|kpi_label }}</span>

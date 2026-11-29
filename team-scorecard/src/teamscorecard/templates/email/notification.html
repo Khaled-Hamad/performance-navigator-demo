@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>{{ title }}</title></head>
+<body><h1>{{ title }}</h1><p>{{ body|linebreaksbr }}</p><p><a href="{{ link }}">Open Team ScoreCard</a></p>
+{% for section in sections %}<h2>{{ section.title }}</h2>{% if section.rows %}<table><thead><tr>{% for header in section.headers %}<th scope="col">{{ header }}</th>{% endfor %}</tr></thead><tbody>{% for row in section.rows %}<tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>{% endfor %}</tbody></table>{% else %}<p>{{ section.empty }}</p>{% endif %}{% endfor %}
+{% for item in links %}<p><a href="{{ item.url }}">{{ item.label }}</a></p>{% endfor %}
+{% if supportive %}<p>{{ supportive }}</p>{% endif %}
+<p>Why you get this: you're on {{ team }} in Team ScoreCard · <a href="{{ settings_link }}">Notification settings</a></p></body></html>

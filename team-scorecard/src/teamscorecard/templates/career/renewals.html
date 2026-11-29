@@ -1,0 +1,48 @@
+{% extends "base.html" %}{% load static scorecard_display %}
+{% block extra_head %}<script nonce="{{ request.csp_nonce }}" defer src="{% static 'vendor/echarts.min.js' %}"></script>{% endblock %}
+{% block content %}
+<div class="eyebrow">O3 · Live analytics</div>
+<div class="page-heading"><h1>Certifications &amp; renewals</h1><span class="subtle">Data as of {{ data_as_of|date:"H:i T" }}</span></div>
+<form method="get" class="filters">{{ scope_form.as_p }}{{ filters.as_p }}<button>Apply</button><a href="{% querystring format='csv' export='certifications' %}">Export certifications CSV</a></form>
+<p class="subtle">Coverage uses all {{ population_count }} engineers in the selected scope, including people without certifications. Active means earned and not past renewal; a renewal due today remains active.</p>
+<div class="metrics">
+  <section class="metric"><h2>Active certifications</h2><div class="value">{{ active_count }}</div></section>
+  <section class="metric"><h2>Engineers certified</h2><div class="value">{{ certified_percent|metric:"certified" }}</div></section>
+  <section class="metric"><h2>Renewals due in {{ window_days }} days</h2><div class="value">{{ due|length }}</div></section>
+  <section class="metric"><h2>Overdue renewals</h2><div class="value">{{ overdue }}</div></section>
+  <section class="metric"><h2>Engineers counting for partner skilling</h2><div class="value">{{ partner_engineers }}</div></section>
+</div>
+<section class="card">
+  <h2>Certifications by tier per team</h2><p>{{ active_count }} active certifications across {{ tiers|length }} teams. Teams without active certifications remain visible.</p>
+  <div class="chart" data-chart="certification-tiers" role="img" aria-label="Active certifications by tier for each scoped team"></div>
+  <details><summary>Show as table</summary><div class="table-scroll"><table><thead><tr><th>Team</th>{% for tier in tier_names %}<th>{{ tier|kpi_label }}</th>{% endfor %}</tr></thead><tbody>{% for row in tiers %}<tr><th>{{ row.team }}</th>{% for tier, count in row.counts.items %}<td>{{ count }}</td>{% endfor %}</tr>{% empty %}<tr><td colspan="6">No teams in this scope.</td></tr>{% endfor %}</tbody></table></div></details>
+  <p><a href="{% querystring format='csv' export='tiers' %}">Export tier table CSV</a></p>
+</section>
+{{ tiers|json_script:"certification-tier-data" }}
+<section class="card">
+  <h2>Coverage by track</h2><p>The share of scoped engineers with an active certification in each track; multiple certifications held by one engineer count once.</p>
+  <div class="chart" data-chart="certification-coverage" role="img" aria-label="Percentage of scoped engineers certified in each track"></div>
+  <details><summary>Show as table</summary><div class="table-scroll"><table><thead><tr><th>Track</th><th>Engineers certified</th><th>Coverage</th></tr></thead><tbody>{% for row in coverage %}<tr><th>{{ row.track }}</th><td>{{ row.engineers }}</td><td>{{ row.percent|metric:"coverage" }}</td></tr>{% empty %}<tr><td colspan="3">No certification tracks in this scope.</td></tr>{% endfor %}</tbody></table></div></details>
+  <p><a href="{% querystring format='csv' export='coverage' %}">Export coverage CSV</a></p>
+</section>
+{{ coverage|json_script:"certification-coverage-data" }}
+<section class="card table-scroll">
+  <div class="card-heading"><h2>Renewals due in the next {{ window_days }} days</h2><a href="{% querystring format='csv' export='renewals' %}">Export renewals CSV</a></div>
+  <table><thead><tr><th>Engineer</th><th>Exam</th><th>Title</th><th>Tier</th><th>Renewal due</th><th>Days to renewal</th><th>Partner skilling</th></tr></thead><tbody>
+  {% for row in due %}<tr><td>{{ row.engineer.name }}</td><td>{{ row.cert.exam_code }}</td><td>{{ row.cert.title }}</td><td>{{ row.cert.tier|kpi_label }}</td><td>{{ row.cert.renewal_due }}</td><td><span class="badge {{ row.urgency }}">{{ row.days }}</span></td><td>{{ row.cert.partner_skilling|yesno:"Yes,No" }}</td></tr>{% empty %}<tr><td colspan="7">No active certifications due within this window.</td></tr>{% endfor %}
+  </tbody></table>
+</section>
+<section class="card">
+  <h2>Retiring exams <span class="badge {% if retiring_count %}watch{% endif %}">{{ retiring_count }}</span></h2>
+  <p>{{ retiring_count }} distinct retiring exams are recorded in scope. Check replacement paths before booking an exam.</p>
+  <h3>Who holds a retiring exam</h3><div class="table-scroll"><table><thead><tr><th>Engineer</th><th>Exam</th><th>Title</th><th>Renewal</th></tr></thead><tbody>
+  {% for row in retiring %}<tr><td>{{ row.engineer.name }}</td><td>{{ row.cert.exam_code }}</td><td>{{ row.cert.title }}</td><td>{{ row.cert.renewal_due|default:"No expiry" }}</td></tr>{% empty %}<tr><td colspan="4">No active holders of a retiring exam.</td></tr>{% endfor %}
+  </tbody></table></div><p><a href="{% querystring format='csv' export='retiring' %}">Export active retiring-exam holders CSV</a></p>
+</section>
+<section class="card table-scroll">
+  <h2>All certifications in scope</h2>
+  <table><thead><tr><th>Engineer</th><th>Exam</th><th>Title</th><th>Tier</th><th>Track</th><th>Status</th><th>Renewal</th><th>Partner skilling</th><th>Retiring</th></tr></thead><tbody>
+  {% for row in certifications %}<tr><td>{{ row.engineer.name }}</td><td>{{ row.cert.exam_code }}</td><td>{{ row.cert.title }}</td><td>{{ row.cert.tier|kpi_label }}</td><td>{{ row.cert.track }}</td><td>{{ row.cert.status|kpi_label }}</td><td>{{ row.cert.renewal_due|default:"No expiry" }}</td><td>{{ row.cert.partner_skilling|yesno:"Yes,No" }}</td><td>{{ row.cert.exam_retiring|yesno:"Retiring,No" }}</td></tr>{% empty %}<tr><td colspan="9">No certifications match these filters.</td></tr>{% endfor %}
+  </tbody></table>
+</section>
+{% endblock %}

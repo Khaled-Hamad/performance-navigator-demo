@@ -1,0 +1,10 @@
+# Compose 2.24.4+; clear the default networkless mode only for read-only S3 replay.
+services:
+  restore:
+    network_mode: !reset null
+    networks: [restore-egress]
+  recovered-db:
+    network_mode: !reset null
+    networks: [restore-egress]
+networks:
+  restore-egress: {}

@@ -1,0 +1,17 @@
+{
+  "name": "performance-navigator-next",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node scripts/prepare-demo.mjs && next dev",
+    "build": "node scripts/prepare-demo.mjs && next build"
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}

@@ -1,0 +1,43 @@
+{% load static %}
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="htmx-config" content='{"allowEval":false,"includeIndicatorStyles":false,"selfRequestsOnly":true}'>
+<meta name="theme-color" content="#16243b">
+<title>{% block head_title %}{{ title|default:"Team ScoreCard" }}{% endblock %} · Team ScoreCard</title>
+<link rel="icon" href="{% static 'icons/icon.svg' %}" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="{% static 'css/tokens.css' %}"><link rel="stylesheet" href="{% static 'css/app.css' %}">
+<script nonce="{{ request.csp_nonce }}" defer src="{% static 'vendor/htmx.min.js' %}"></script>
+<script nonce="{{ request.csp_nonce }}" defer src="{% static 'js/app.js' %}"></script>
+<script nonce="{{ request.csp_nonce }}" defer src="{% static 'vendor/alpine-csp.min.js' %}"></script>
+{% block extra_head %}{% endblock %}
+</head><body>
+<a href="#main" class="skip">Skip to content</a>
+<div class="shell{% if not nav_groups %} shell-account{% endif %}">
+{% if nav_groups %}
+<aside class="rail">
+  <div class="rail-heading">{% include "components/identity.html" %}
+    <button type="button" id="rail-toggle" aria-controls="workspace-navigation" aria-pressed="false" aria-label="Compact sidebar" hidden>
+      {% include "components/nav_icon.html" with name="chevron" only %}
+    </button>
+  </div>
+  <nav class="sidebar" id="workspace-navigation" aria-label="Main navigation">
+    {% include "components/nav_groups.html" with groups=nav_groups only %}
+  </nav>
+  <p class="rail-footer">Private workspace</p>
+</aside>
+{% endif %}
+<header class="topbar"><div class="workspace-label">{{ title|default:"Workspace" }}</div>{% include "components/identity.html" %}
+  <div class="account">{% if app_env != "production" %}<span class="environment">{{ app_env|upper }}</span>{% endif %}
+    {% if nav_groups %}<span class="display-name">{{ user.display_name }}</span><a href="/notifications">Notifications</a>{% endif %}
+    {% if user.is_authenticated %}<a href="/accounts/logout/">Sign out</a>{% else %}<a href="/accounts/login/">Sign in</a>{% endif %}
+  </div>
+</header>
+<main id="main" tabindex="-1"><div aria-live="polite">{% for message in messages %}<div class="message">{{ message }}</div>{% endfor %}</div>{% block main_content %}{% block content %}{% endblock %}{% endblock %}</main>
+</div>
+{% if mobile_links %}<nav class="bottom-nav" aria-label="Mobile navigation">{% for item in mobile_links %}
+  <a href="{{ item.href }}" aria-label="{{ item.short }}{% if item.href == '/my/settings' %}: settings and navigation{% endif %}"{% if item.current %} aria-current="page"{% endif %}>
+    {% include "components/nav_icon.html" with name=item.icon only %}<span>{{ item.short }}</span>
+  </a>{% endfor %}</nav>{% endif %}
+{% block extra_body %}{% endblock %}
+</body></html>

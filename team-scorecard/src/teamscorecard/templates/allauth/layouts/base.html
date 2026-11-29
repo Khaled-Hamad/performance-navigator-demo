@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block main_content %}
+<div class="auth-layout">
+  <aside class="auth-intro" aria-label="About Team ScoreCard">
+    <p class="eyebrow">Private workspace</p>
+    <p class="auth-lead">Plan your work.<br><strong>See your progress.</strong></p>
+    <p>Schedules, scorecards, and development in one place.</p>
+    <div class="auth-compass" aria-hidden="true">
+      <svg viewBox="0 0 280 150" fill="none" focusable="false">
+        <path d="M10 76h260M166 14v124" stroke="currentColor"/>
+        <circle cx="166" cy="76" r="58" stroke="currentColor"/>
+        <circle cx="166" cy="76" r="42" stroke="currentColor" stroke-dasharray="2 5"/>
+        <path class="compass-trail" pathLength="100" d="M12 127h60l43-43" stroke="currentColor"/>
+        <path class="compass-needle" d="m166 30 10 58-10-12-10 12z" fill="currentColor"/>
+        <circle cx="166" cy="76" r="3" fill="currentColor"/>
+      </svg>
+    </div>
+  </aside>
+  <section class="card auth-card">
+    <p class="eyebrow">Account access</p>
+    {% block body %}{% block content %}{% endblock %}{% endblock %}
+  </section>
+</div>
+{% endblock main_content %}

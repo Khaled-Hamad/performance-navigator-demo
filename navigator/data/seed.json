@@ -1,0 +1,2651 @@
+{
+ "config": {
+  "policy": {
+   "allow": {
+    "vacation": 25,
+    "sick": 10,
+    "personal": 3
+   },
+   "holidays": {
+    "2026-01-01": "New Year's Day",
+    "2026-05-25": "Memorial Day",
+    "2026-07-03": "Independence Day (obs.)",
+    "2026-09-07": "Labor Day",
+    "2026-11-26": "Thanksgiving",
+    "2026-11-27": "Day after Thanksgiving",
+    "2026-12-25": "Christmas Day",
+    "2027-01-01": "New Year's Day"
+   },
+   "coreSkills": [
+    "Communication",
+    "Ownership",
+    "Mentoring",
+    "Delivery"
+   ],
+   "quarter": "Q4 2026"
+  }
+ },
+ "kpis": {
+  "k1": {
+   "name": "Annual recurring revenue",
+   "format": "money",
+   "decimals": 1,
+   "vals": [
+    41,
+    42.3,
+    43.1,
+    44.6,
+    46,
+    48.2
+   ],
+   "target": 50,
+   "lower": false,
+   "order": 0,
+   "suffix": "M"
+  },
+  "k2": {
+   "name": "Net Promoter Score",
+   "format": "number",
+   "decimals": 0,
+   "vals": [
+    41,
+    43,
+    42,
+    45,
+    46,
+    47
+   ],
+   "target": 50,
+   "lower": false,
+   "order": 1
+  },
+  "k3": {
+   "name": "Platform uptime",
+   "format": "percent",
+   "decimals": 2,
+   "vals": [
+    99.95,
+    99.97,
+    99.91,
+    99.96,
+    99.98,
+    99.96
+   ],
+   "target": 99.95,
+   "lower": false,
+   "order": 2
+  },
+  "k4": {
+   "name": "Employee NPS",
+   "format": "number",
+   "decimals": 0,
+   "vals": [
+    28,
+    30,
+    29,
+    31,
+    33,
+    32
+   ],
+   "target": 35,
+   "lower": false,
+   "order": 3
+  },
+  "k5": {
+   "name": "Deploys per week",
+   "format": "number",
+   "decimals": 0,
+   "vals": [
+    38,
+    41,
+    44,
+    47,
+    52,
+    55
+   ],
+   "target": 50,
+   "lower": false,
+   "order": 4
+  },
+  "k6": {
+   "name": "Change failure rate",
+   "format": "percent",
+   "decimals": 1,
+   "vals": [
+    14,
+    13,
+    12,
+    11,
+    10.5,
+    9.8
+   ],
+   "target": 10,
+   "lower": true,
+   "order": 5
+  },
+  "demo-account-response": {
+   "name": "Demo account response within target",
+   "scope": {"kind": "customer", "value": "atlas.example.com"},
+   "format": "percent", "decimals": 0, "vals": [85, 88, 89, 92, 94, 95], "target": 95, "lower": false, "order": 6
+  },
+  "demo-rollout-success": {
+   "name": "Demo Kubernetes rollout success",
+   "scope": {"kind": "technology", "value": "kubernetes"},
+   "format": "percent", "decimals": 0, "vals": [89, 92, 91, 95, 96, 98], "target": 97, "lower": false, "order": 7
+  },
+  "demo-handoff-quality": {
+   "name": "Demo Seattle handoff completion",
+   "scope": {"kind": "location", "value": "seattle"},
+   "format": "percent", "decimals": 0, "vals": [80, 84, 89, 91, 94, 96], "target": 95, "lower": false, "order": 8
+  },
+  "demo-review-coverage": {
+   "name": "Demo direct-report review completion",
+   "scope": {"kind": "manager", "value": "maya"},
+   "format": "percent", "decimals": 0, "vals": [72, 79, 84, 88, 91, 93], "target": 95, "lower": false, "order": 9
+  },
+  "demo-action-followthrough": {
+   "name": "Demo individual action follow-through",
+   "scope": {"kind": "individual", "value": "hana"},
+   "format": "percent", "decimals": 0, "vals": [73, 76, 81, 82, 86, 90], "target": 90, "lower": false, "order": 10
+  }
+ },
+ "leave": {
+  "aisha": {
+   "pid": "aisha",
+   "entries": [
+    {
+     "id": "l0",
+     "from": "2026-04-08",
+     "to": "2026-04-08",
+     "type": "sick"
+    },
+    {
+     "id": "l1",
+     "from": "2026-08-04",
+     "to": "2026-08-12",
+     "type": "vacation"
+    },
+    {
+     "id": "l2",
+     "from": "2026-08-24",
+     "to": "2026-08-25",
+     "type": "sick"
+    },
+    {
+     "id": "l3",
+     "from": "2026-12-01",
+     "to": "2026-12-07",
+     "type": "vacation"
+    }
+   ]
+  },
+  "ben": {
+   "pid": "ben",
+   "entries": [
+    {
+     "id": "l0",
+     "from": "2026-01-16",
+     "to": "2026-01-19",
+     "type": "vacation"
+    },
+    {
+     "id": "l1",
+     "from": "2026-03-16",
+     "to": "2026-03-16",
+     "type": "personal"
+    },
+    {
+     "id": "l2",
+     "from": "2026-04-20",
+     "to": "2026-04-24",
+     "type": "vacation"
+    },
+    {
+     "id": "l3",
+     "from": "2026-05-15",
+     "to": "2026-05-18",
+     "type": "sick"
+    },
+    {
+     "id": "l4",
+     "from": "2026-06-01",
+     "to": "2026-06-04",
+     "type": "vacation"
+    },
+    {
+     "id": "l5",
+     "from": "2026-08-18",
+     "to": "2026-08-19",
+     "type": "sick"
+    },
+    {
+     "id": "l6",
+     "from": "2026-12-07",
+     "to": "2026-12-07",
+     "type": "vacation"
+    }
+   ]
+  },
+  "chloe": {
+   "pid": "chloe",
+   "entries": [
+    {
+     "id": "l0",
+     "from": "2026-03-04",
+     "to": "2026-03-04",
+     "type": "vacation"
+    },
+    {
+     "id": "l1",
+     "from": "2026-04-03",
+     "to": "2026-04-09",
+     "type": "vacation"
+    },
+    {
+     "id": "l2",
+     "from": "2026-09-02",
+     "to": "2026-09-03",
+     "type": "vacation"
+    }
+   ]
+  },
+  "diego": {
+   "pid": "diego",
+   "entries": [
+    {
+     "id": "l0",
+     "from": "2026-04-13",
+     "to": "2026-04-13",
+     "type": "personal"
+    },
+    {
+     "id": "l1",
+     "from": "2026-06-02",
+     "to": "2026-06-08",
+     "type": "vacation"
+    },
+    {
+     "id": "l2",
+     "from": "2026-07-10",
+     "to": "2026-07-16",
+     "type": "vacation"
+    },
+    {
+     "id": "l3",
+     "from": "2026-09-08",
+     "to": "2026-09-08",
+     "type": "vacation"
+    },
+    {
+     "id": "l4",
+     "from": "2026-10-16",
+     "to": "2026-10-21",
+     "type": "vacation"
+    }
+   ]
+  },
+  "elena": {
+   "pid": "elena",
+   "entries": [
+    {
+     "id": "l0",
+     "from": "2026-01-15",
+     "to": "2026-01-21",
+     "type": "vacation"
+    },
+    {
+     "id": "l1",
+     "from": "2026-05-12",
+     "to": "2026-05-13",
+     "type": "vacation"
+    },
+    {
+     "id": "l2",
+     "from": "2026-06-15",
+     "to": "2026-06-19",
+     "type": "vacation"
+    },
+    {
+     "id": "l3",
+     "from": "2026-12-18",
+     "to": "2026-12-18",
+     "type": "vacation"
+    }
+   ]
+  },
+  "farid": {
+   "pid": "farid",
+   "entries": [
+    {
+     "id": "l0",
+     "from": "2026-03-19",
+     "to": "2026-03-19",
+     "type": "vacation"
+    },
+    {
+     "id": "l1",
+     "from": "2026-06-01",
+     "to": "2026-06-03",
+     "type": "vacation"
+    },
+    {
+     "id": "l2",
+     "from": "2026-06-11",
+     "to": "2026-06-17",
+     "type": "vacation"
+    },
+    {
+     "id": "l3",
+     "from": "2026-10-14",
+     "to": "2026-10-15",
+     "type": "vacation"
+    }
+   ]
+  },
+  "grace": {
+   "pid": "grace",
+   "entries": [
+    {
+     "id": "l0",
+     "from": "2026-03-03",
+     "to": "2026-03-03",
+     "type": "vacation"
+    },
+    {
+     "id": "l1",
+     "from": "2026-03-25",
+     "to": "2026-03-26",
+     "type": "sick"
+    },
+    {
+     "id": "l2",
+     "from": "2026-04-10",
+     "to": "2026-04-10",
+     "type": "vacation"
+    },
+    {
+     "id": "l3",
+     "from": "2026-06-02",
+     "to": "2026-06-04",
+     "type": "vacation"
+    },
+    {
+     "id": "l4",
+     "from": "2026-06-16",
+     "to": "2026-06-16",
+     "type": "personal"
+    },
+    {
+     "id": "l5",
+     "from": "2026-12-02",
+     "to": "2026-12-08",
+     "type": "vacation"
+    }
+   ]
+  },
+  "hana": {
+   "pid": "hana",
+   "entries": [
+    {
+     "id": "l0",
+     "from": "2026-02-18",
+     "to": "2026-02-18",
+     "type": "vacation"
+    },
+    {
+     "id": "l1",
+     "from": "2026-02-25",
+     "to": "2026-02-26",
+     "type": "sick"
+    },
+    {
+     "id": "l2",
+     "from": "2026-05-05",
+     "to": "2026-05-11",
+     "type": "vacation"
+    },
+    {
+     "id": "l3",
+     "from": "2026-06-11",
+     "to": "2026-06-11",
+     "type": "personal"
+    },
+    {
+     "id": "l4",
+     "from": "2026-07-20",
+     "to": "2026-07-21",
+     "type": "vacation"
+    },
+    {
+     "id": "l5",
+     "from": "2026-08-04",
+     "to": "2026-08-05",
+     "type": "vacation"
+    },
+    {
+     "id": "l6",
+     "from": "2026-10-05",
+     "to": "2026-10-06",
+     "type": "sick"
+    },
+    {
+     "id": "l7",
+     "from": "2026-12-21",
+     "to": "2026-12-22",
+     "type": "vacation"
+    }
+   ]
+  },
+  "ines": {
+   "pid": "ines",
+   "entries": [
+    {
+     "id": "l0",
+     "from": "2026-01-07",
+     "to": "2026-01-13",
+     "type": "vacation"
+    },
+    {
+     "id": "l1",
+     "from": "2026-04-10",
+     "to": "2026-04-15",
+     "type": "vacation"
+    },
+    {
+     "id": "l2",
+     "from": "2026-07-16",
+     "to": "2026-07-22",
+     "type": "vacation"
+    },
+    {
+     "id": "l3",
+     "from": "2026-07-27",
+     "to": "2026-07-27",
+     "type": "sick"
+    }
+   ]
+  },
+  "jonah": {
+   "pid": "jonah",
+   "entries": [
+    {
+     "id": "l0",
+     "from": "2026-04-14",
+     "to": "2026-04-15",
+     "type": "vacation"
+    },
+    {
+     "id": "l1",
+     "from": "2026-05-05",
+     "to": "2026-05-05",
+     "type": "vacation"
+    },
+    {
+     "id": "l2",
+     "from": "2026-08-11",
+     "to": "2026-08-11",
+     "type": "vacation"
+    },
+    {
+     "id": "l3",
+     "from": "2026-09-10",
+     "to": "2026-09-11",
+     "type": "sick"
+    }
+   ]
+  },
+  "kwame": {
+   "pid": "kwame",
+   "entries": [
+    {
+     "id": "l0",
+     "from": "2026-01-26",
+     "to": "2026-01-26",
+     "type": "personal"
+    },
+    {
+     "id": "l1",
+     "from": "2026-02-16",
+     "to": "2026-02-16",
+     "type": "vacation"
+    },
+    {
+     "id": "l2",
+     "from": "2026-07-10",
+     "to": "2026-07-10",
+     "type": "vacation"
+    },
+    {
+     "id": "l3",
+     "from": "2026-07-24",
+     "to": "2026-07-27",
+     "type": "vacation"
+    }
+   ]
+  },
+  "leo": {
+   "pid": "leo",
+   "entries": [
+    {
+     "id": "l0",
+     "from": "2026-01-05",
+     "to": "2026-01-06",
+     "type": "sick"
+    },
+    {
+     "id": "l1",
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "type": "sick"
+    },
+    {
+     "id": "l2",
+     "from": "2026-06-16",
+     "to": "2026-06-16",
+     "type": "vacation"
+    },
+    {
+     "id": "l3",
+     "from": "2026-08-03",
+     "to": "2026-08-05",
+     "type": "vacation"
+    },
+    {
+     "id": "l4",
+     "from": "2026-10-05",
+     "to": "2026-10-05",
+     "type": "personal"
+    },
+    {
+     "id": "l5",
+     "from": "2026-10-12",
+     "to": "2026-10-14",
+     "type": "vacation"
+    },
+    {
+     "id": "l6",
+     "from": "2026-10-23",
+     "to": "2026-10-26",
+     "type": "vacation"
+    },
+    {
+     "id": "l7",
+     "from": "2026-12-18",
+     "to": "2026-12-21",
+     "type": "vacation"
+    }
+   ]
+  },
+  "lina": {
+   "pid": "lina",
+   "entries": [
+    {
+     "id": "l0",
+     "from": "2026-12-22",
+     "to": "2026-12-24",
+     "type": "vacation"
+    }
+   ]
+  },
+  "marco": {
+   "pid": "marco",
+   "entries": [
+    {
+     "id": "l0",
+     "from": "2026-02-02",
+     "to": "2026-02-04",
+     "type": "vacation"
+    },
+    {
+     "id": "l1",
+     "from": "2026-03-20",
+     "to": "2026-03-20",
+     "type": "vacation"
+    },
+    {
+     "id": "l2",
+     "from": "2026-03-23",
+     "to": "2026-03-23",
+     "type": "personal"
+    },
+    {
+     "id": "l3",
+     "from": "2026-07-20",
+     "to": "2026-07-24",
+     "type": "vacation"
+    }
+   ]
+  },
+  "maya": {
+   "pid": "maya",
+   "entries": [
+    {
+     "id": "l0",
+     "from": "2026-04-20",
+     "to": "2026-04-22",
+     "type": "vacation"
+    },
+    {
+     "id": "l1",
+     "from": "2026-08-17",
+     "to": "2026-08-19",
+     "type": "vacation"
+    },
+    {
+     "id": "l2",
+     "from": "2026-10-26",
+     "to": "2026-10-26",
+     "type": "sick"
+    },
+    {
+     "id": "l3",
+     "from": "2026-11-10",
+     "to": "2026-11-10",
+     "type": "sick"
+    },
+    {
+     "id": "l4",
+     "from": "2026-11-13",
+     "to": "2026-11-19",
+     "type": "vacation"
+    }
+   ]
+  },
+  "me": {
+   "pid": "me",
+   "entries": [
+    {
+     "id": "l0",
+     "from": "2026-03-17",
+     "to": "2026-03-18",
+     "type": "sick"
+    },
+    {
+     "id": "l1",
+     "from": "2026-05-11",
+     "to": "2026-05-13",
+     "type": "vacation"
+    },
+    {
+     "id": "l2",
+     "from": "2026-11-12",
+     "to": "2026-11-18",
+     "type": "vacation"
+    },
+    {
+     "id": "l3",
+     "from": "2026-12-14",
+     "to": "2026-12-14",
+     "type": "vacation"
+    }
+   ]
+  },
+  "owen": {
+   "pid": "owen",
+   "entries": []
+  },
+  "priya": {
+   "pid": "priya",
+   "entries": [
+    {
+     "id": "l0",
+     "from": "2026-04-20",
+     "to": "2026-04-20",
+     "type": "vacation"
+    },
+    {
+     "id": "l1",
+     "from": "2026-04-27",
+     "to": "2026-04-28",
+     "type": "sick"
+    },
+    {
+     "id": "l2",
+     "from": "2026-07-06",
+     "to": "2026-07-08",
+     "type": "vacation"
+    },
+    {
+     "id": "l3",
+     "from": "2026-07-13",
+     "to": "2026-07-13",
+     "type": "personal"
+    },
+    {
+     "id": "l4",
+     "from": "2026-09-21",
+     "to": "2026-09-22",
+     "type": "vacation"
+    },
+    {
+     "id": "l5",
+     "from": "2026-10-21",
+     "to": "2026-10-22",
+     "type": "vacation"
+    },
+    {
+     "id": "l6",
+     "from": "2026-11-23",
+     "to": "2026-11-25",
+     "type": "vacation"
+    }
+   ]
+  },
+  "ravi": {
+   "pid": "ravi",
+   "entries": [
+    {
+     "id": "l0",
+     "from": "2026-04-09",
+     "to": "2026-04-15",
+     "type": "vacation"
+    },
+    {
+     "id": "l1",
+     "from": "2026-07-14",
+     "to": "2026-07-15",
+     "type": "sick"
+    },
+    {
+     "id": "l2",
+     "from": "2026-07-21",
+     "to": "2026-07-23",
+     "type": "vacation"
+    },
+    {
+     "id": "l3",
+     "from": "2026-10-07",
+     "to": "2026-10-07",
+     "type": "personal"
+    },
+    {
+     "id": "l4",
+     "from": "2026-12-16",
+     "to": "2026-12-18",
+     "type": "vacation"
+    }
+   ]
+  },
+  "sam": {
+   "pid": "sam",
+   "entries": [
+    {
+     "id": "l0",
+     "from": "2026-03-20",
+     "to": "2026-03-20",
+     "type": "personal"
+    },
+    {
+     "id": "l1",
+     "from": "2026-05-18",
+     "to": "2026-05-21",
+     "type": "vacation"
+    },
+    {
+     "id": "l2",
+     "from": "2026-08-24",
+     "to": "2026-08-24",
+     "type": "vacation"
+    },
+    {
+     "id": "l3",
+     "from": "2026-09-15",
+     "to": "2026-09-21",
+     "type": "vacation"
+    }
+   ]
+  },
+  "sofia": {
+   "pid": "sofia",
+   "entries": [
+    {
+     "id": "l0",
+     "from": "2026-05-15",
+     "to": "2026-05-18",
+     "type": "vacation"
+    },
+    {
+     "id": "l1",
+     "from": "2026-05-22",
+     "to": "2026-05-27",
+     "type": "vacation"
+    },
+    {
+     "id": "l2",
+     "from": "2026-06-15",
+     "to": "2026-06-15",
+     "type": "sick"
+    },
+    {
+     "id": "l3",
+     "from": "2026-12-14",
+     "to": "2026-12-18",
+     "type": "vacation"
+    }
+   ]
+  },
+  "tomas": {
+   "pid": "tomas",
+   "entries": [
+    {
+     "id": "l0",
+     "from": "2026-03-09",
+     "to": "2026-03-09",
+     "type": "personal"
+    },
+    {
+     "id": "l1",
+     "from": "2026-04-06",
+     "to": "2026-04-10",
+     "type": "vacation"
+    },
+    {
+     "id": "l2",
+     "from": "2026-04-15",
+     "to": "2026-04-16",
+     "type": "vacation"
+    },
+    {
+     "id": "l3",
+     "from": "2026-04-20",
+     "to": "2026-04-23",
+     "type": "vacation"
+    },
+    {
+     "id": "l4",
+     "from": "2026-05-26",
+     "to": "2026-05-26",
+     "type": "sick"
+    },
+    {
+     "id": "l5",
+     "from": "2026-07-06",
+     "to": "2026-07-07",
+     "type": "sick"
+    },
+    {
+     "id": "l6",
+     "from": "2026-11-09",
+     "to": "2026-11-11",
+     "type": "vacation"
+    }
+   ]
+  },
+  "zoe": {
+   "pid": "zoe",
+   "entries": []
+  }
+ },
+ "okrs": {
+  "o1": {
+   "objective": "Make payments effortless for every customer",
+   "owner": "tomas",
+   "order": 0,
+   "krs": [
+    {
+     "label": "Checkout conversion from 71% to 75%",
+     "note": "73.4% now",
+     "progress": 0.6
+    },
+    {
+     "label": "Instant payouts live in 3 markets",
+     "note": "1 of 3 live",
+     "progress": 0.33
+    },
+    {
+     "label": "Payment support tickets down 25%",
+     "note": "Down 18%",
+     "progress": 0.72
+    }
+   ]
+  },
+  "o2": {
+   "objective": "Run the most reliable platform in our market",
+   "owner": "maya",
+   "order": 1,
+   "krs": [
+    {
+     "label": "99.95% uptime every month",
+     "note": "5 of 6 months",
+     "progress": 0.83
+    },
+    {
+     "label": "Mean time to recover under 30 min",
+     "note": "34 min now",
+     "progress": 0.7
+    },
+    {
+     "label": "Zero Sev-1 incidents caused by releases",
+     "note": "1 this quarter",
+     "progress": 0.9
+    }
+   ]
+  },
+  "o3": {
+   "objective": "Grow a team people want to join",
+   "owner": "me",
+   "order": 2,
+   "krs": [
+    {
+     "label": "eNPS of 35 or higher",
+     "note": "32 now",
+     "progress": 0.6
+    },
+    {
+     "label": "Fill 6 open roles",
+     "note": "2 of 6 filled",
+     "progress": 0.33
+    },
+    {
+     "label": "Every engineer has a written growth plan",
+     "note": "86% done",
+     "progress": 0.86
+    }
+   ]
+  },
+  "demo-account-readiness": {
+   "objective": "Demo account readiness",
+   "scope": {"kind": "customer", "value": "atlas.example.com"},
+   "owner": "aisha", "order": 3,
+   "krs": [{"label": "Publish a support handoff checklist", "note": "Draft reviewed", "progress": 0.75}]
+  },
+  "demo-rollout-readiness": {
+   "objective": "Demo Kubernetes rollout readiness",
+   "scope": {"kind": "technology", "value": "kubernetes"},
+   "owner": "hana", "order": 4,
+   "krs": [{"label": "Complete the rollout drill", "note": "Three of four scenarios", "progress": 0.75}]
+  },
+  "demo-location-coverage": {
+   "objective": "Demo Seattle coverage handoffs",
+   "scope": {"kind": "location", "value": "seattle"},
+   "owner": "ben", "order": 5,
+   "krs": [{"label": "Document backup contacts", "note": "Four of five documented", "progress": 0.8}]
+  },
+  "demo-direct-report-planning": {
+   "objective": "Demo direct-report development plans",
+   "scope": {"kind": "manager", "value": "maya"},
+   "owner": "maya", "order": 6,
+   "krs": [{"label": "Agree next steps with each report", "note": "Three of four agreed", "progress": 0.75}]
+  },
+  "demo-individual-practice": {
+   "objective": "Demo individual skills practice",
+   "scope": {"kind": "individual", "value": "hana"},
+   "owner": "hana", "order": 7,
+   "krs": [{"label": "Lead a peer walkthrough", "note": "Outline ready", "progress": 0.5}]
+  }
+ },
+ "people": {
+  "aisha": {
+   "name": "Aisha Rahman",
+   "customers": ["harbor.example.com"],
+   "technologies": ["Java", "SQL"],
+   "title": "Tech Lead",
+   "team": "Payments",
+   "manager": "tomas",
+   "location": "Toronto",
+   "start": "2021-08-16",
+   "open": false,
+   "oo": null,
+   "workDays": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "order": 8,
+   "skills": {
+    "Java": [
+     4,
+     4
+    ],
+    "API design": [
+     3,
+     3
+    ],
+    "PCI compliance": [
+     4,
+     4
+    ],
+    "SQL": [
+     3,
+     3
+    ],
+    "Fraud tooling": [
+     3,
+     4
+    ],
+    "System design": [
+     4,
+     4
+    ],
+    "Communication": [
+     3,
+     3
+    ],
+    "Ownership": [
+     3,
+     3
+    ],
+    "Mentoring": [
+     3,
+     3
+    ],
+    "Delivery": [
+     4,
+     4
+    ]
+   }
+  },
+  "ben": {
+   "name": "Ben Whitaker",
+   "customers": ["atlas.example.com"],
+   "technologies": ["Java", "SQL"],
+   "title": "Senior Software Engineer",
+   "team": "Payments",
+   "manager": "tomas",
+   "location": "Seattle",
+   "start": "2022-05-02",
+   "open": false,
+   "oo": null,
+   "workDays": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "order": 11,
+   "skills": {
+    "Java": [
+     4,
+     4
+    ],
+    "API design": [
+     4,
+     4
+    ],
+    "PCI compliance": [
+     4,
+     4
+    ],
+    "SQL": [
+     4,
+     4
+    ],
+    "Fraud tooling": [
+     3,
+     4
+    ],
+    "System design": [
+     4,
+     4
+    ],
+    "Communication": [
+     4,
+     4
+    ],
+    "Ownership": [
+     3,
+     3
+    ],
+    "Mentoring": [
+     2,
+     2
+    ],
+    "Delivery": [
+     3,
+     3
+    ]
+   }
+  },
+  "chloe": {
+   "name": "Chloe Nguyen",
+   "customers": ["harbor.example.com"],
+   "technologies": ["Java"],
+   "title": "Software Engineer",
+   "team": "Payments",
+   "manager": "tomas",
+   "location": "Vancouver",
+   "start": "2023-03-20",
+   "open": false,
+   "oo": null,
+   "workDays": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "order": 12,
+   "skills": {
+    "Java": [
+     1,
+     1
+    ],
+    "API design": [
+     2,
+     2
+    ],
+    "PCI compliance": [
+     3,
+     3
+    ],
+    "SQL": [
+     1,
+     1
+    ],
+    "Fraud tooling": [
+     3,
+     4
+    ],
+    "System design": [
+     2,
+     2
+    ],
+    "Communication": [
+     2,
+     2
+    ],
+    "Ownership": [
+     3,
+     3
+    ],
+    "Mentoring": [
+     2,
+     2
+    ],
+    "Delivery": [
+     2,
+     2
+    ]
+   }
+  },
+  "diego": {
+   "name": "Diego Ramos",
+   "customers": ["harbor.example.com"],
+   "technologies": ["Go", "Kubernetes"],
+   "title": "Software Engineer",
+   "team": "Platform",
+   "manager": "maya",
+   "location": "Austin (remote)",
+   "start": "2022-02-21",
+   "open": false,
+   "oo": null,
+   "workDays": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "order": 4,
+   "skills": {
+    "Go": [
+     1,
+     1
+    ],
+    "Kubernetes": [
+     2,
+     3
+    ],
+    "Observability": [
+     3,
+     4
+    ],
+    "Terraform": [
+     2,
+     3
+    ],
+    "System design": [
+     3,
+     3
+    ],
+    "Incident response": [
+     1,
+     1
+    ],
+    "Communication": [
+     2,
+     2
+    ],
+    "Ownership": [
+     3,
+     3
+    ],
+    "Mentoring": [
+     3,
+     3
+    ],
+    "Delivery": [
+     2,
+     2
+    ]
+   }
+  },
+  "elena": {
+   "name": "Elena Petrova",
+   "customers": ["atlas.example.com"],
+   "technologies": ["Python", "SQL"],
+   "title": "Data Science Lead",
+   "team": "Data",
+   "manager": "me",
+   "location": "London",
+   "start": "2021-03-29",
+   "open": false,
+   "oo": [
+    4,
+    "15:00"
+   ],
+   "workDays": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "order": 19,
+   "skills": {
+    "Python": [
+     3,
+     4
+    ],
+    "SQL": [
+     2,
+     2
+    ],
+    "Experimentation": [
+     4,
+     4
+    ],
+    "ML modeling": [
+     3,
+     3
+    ],
+    "dbt": [
+     3,
+     3
+    ],
+    "Data viz": [
+     4,
+     4
+    ],
+    "Communication": [
+     2,
+     2
+    ],
+    "Ownership": [
+     2,
+     2
+    ],
+    "Mentoring": [
+     3,
+     3
+    ],
+    "Delivery": [
+     2,
+     2
+    ]
+   }
+  },
+  "farid": {
+   "name": "Farid Haddad",
+   "title": "Software Engineer",
+   "team": "Payments",
+   "manager": "tomas",
+   "location": "Seattle",
+   "start": "2024-07-29",
+   "open": false,
+   "oo": null,
+   "workDays": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "order": 13,
+   "skills": {
+    "Java": [
+     3,
+     4
+    ],
+    "API design": [
+     2,
+     3
+    ],
+    "PCI compliance": [
+     2,
+     2
+    ],
+    "SQL": [
+     1,
+     2
+    ],
+    "Fraud tooling": [
+     2,
+     2
+    ],
+    "System design": [
+     2,
+     3
+    ],
+    "Communication": [
+     1,
+     1
+    ],
+    "Ownership": [
+     2,
+     2
+    ],
+    "Mentoring": [
+     2,
+     2
+    ],
+    "Delivery": [
+     1,
+     1
+    ]
+   }
+  },
+  "grace": {
+   "name": "Grace Liu",
+   "title": "QA Engineer",
+   "team": "Quality",
+   "manager": "sam",
+   "location": "Seattle",
+   "start": "2023-01-09",
+   "open": false,
+   "oo": null,
+   "workDays": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "order": 24,
+   "skills": {
+    "Test automation": [
+     2,
+     2
+    ],
+    "Playwright": [
+     2,
+     3
+    ],
+    "Performance testing": [
+     2,
+     3
+    ],
+    "API testing": [
+     3,
+     3
+    ],
+    "Release management": [
+     1,
+     1
+    ],
+    "Accessibility": [
+     3,
+     3
+    ],
+    "Communication": [
+     2,
+     2
+    ],
+    "Ownership": [
+     2,
+     2
+    ],
+    "Mentoring": [
+     3,
+     3
+    ],
+    "Delivery": [
+     2,
+     2
+    ]
+   }
+  },
+  "hana": {
+   "name": "Hana Sato",
+   "customers": ["atlas.example.com"],
+   "technologies": ["Kubernetes", "Go"],
+   "title": "Software Engineer",
+   "team": "Platform",
+   "manager": "maya",
+   "location": "Seattle",
+   "start": "2023-11-13",
+   "open": false,
+   "oo": null,
+   "workDays": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "order": 3,
+   "skills": {
+    "Go": [
+     1,
+     1
+    ],
+    "Kubernetes": [
+     1,
+     2
+    ],
+    "Observability": [
+     2,
+     2
+    ],
+    "Terraform": [
+     2,
+     2
+    ],
+    "System design": [
+     3,
+     3
+    ],
+    "Incident response": [
+     3,
+     4
+    ],
+    "Communication": [
+     4,
+     4
+    ],
+    "Ownership": [
+     1,
+     1
+    ],
+    "Mentoring": [
+     3,
+     3
+    ],
+    "Delivery": [
+     2,
+     2
+    ]
+   }
+  },
+  "ines": {
+   "name": "Inês Duarte",
+   "customers": ["harbor.example.com"],
+   "technologies": ["Kubernetes", "Terraform"],
+   "title": "Site Reliability Engineer",
+   "team": "Platform",
+   "manager": "maya",
+   "location": "Lisbon",
+   "start": "2024-04-08",
+   "open": false,
+   "oo": null,
+   "workDays": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "order": 5,
+   "skills": {
+    "Go": [
+     3,
+     4
+    ],
+    "Kubernetes": [
+     1,
+     1
+    ],
+    "Observability": [
+     1,
+     1
+    ],
+    "Terraform": [
+     1,
+     2
+    ],
+    "System design": [
+     3,
+     4
+    ],
+    "Incident response": [
+     2,
+     2
+    ],
+    "Communication": [
+     2,
+     2
+    ],
+    "Ownership": [
+     1,
+     1
+    ],
+    "Mentoring": [
+     2,
+     2
+    ],
+    "Delivery": [
+     2,
+     2
+    ]
+   }
+  },
+  "jonah": {
+   "name": "Jonah Feld",
+   "title": "Staff Engineer",
+   "team": "Architecture",
+   "manager": "me",
+   "location": "Seattle",
+   "start": "2019-09-30",
+   "open": false,
+   "oo": [
+    4,
+    "09:30"
+   ],
+   "workDays": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "order": 18,
+   "skills": {
+    "System design": [
+     3,
+     3
+    ],
+    "Cloud architecture": [
+     4,
+     4
+    ],
+    "Security": [
+     4,
+     4
+    ],
+    "Tech strategy": [
+     4,
+     4
+    ],
+    "API design": [
+     3,
+     3
+    ],
+    "Mentoring": [
+     3,
+     3
+    ],
+    "Communication": [
+     3,
+     3
+    ],
+    "Ownership": [
+     2,
+     2
+    ],
+    "Delivery": [
+     4,
+     4
+    ]
+   }
+  },
+  "kwame": {
+   "name": "Kwame Asante",
+   "title": "Product Designer",
+   "team": "Design",
+   "manager": "priya",
+   "location": "Accra (remote)",
+   "start": "2024-11-18",
+   "open": false,
+   "oo": null,
+   "workDays": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "order": 16,
+   "skills": {
+    "Figma": [
+     1,
+     1
+    ],
+    "Prototyping": [
+     2,
+     3
+    ],
+    "User research": [
+     1,
+     1
+    ],
+    "Design systems": [
+     2,
+     2
+    ],
+    "Accessibility": [
+     1,
+     2
+    ],
+    "Motion": [
+     2,
+     3
+    ],
+    "Communication": [
+     2,
+     2
+    ],
+    "Ownership": [
+     3,
+     3
+    ],
+    "Mentoring": [
+     2,
+     2
+    ],
+    "Delivery": [
+     1,
+     1
+    ]
+   }
+  },
+  "leo": {
+   "name": "Leo Brandt",
+   "customers": ["atlas.example.com"],
+   "technologies": ["Go"],
+   "title": "Senior Software Engineer",
+   "team": "Platform",
+   "manager": "maya",
+   "location": "Berlin",
+   "start": "2021-06-01",
+   "open": false,
+   "oo": null,
+   "workDays": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "order": 2,
+   "skills": {
+    "Go": [
+     4,
+     4
+    ],
+    "Kubernetes": [
+     3,
+     4
+    ],
+    "Observability": [
+     4,
+     4
+    ],
+    "Terraform": [
+     3,
+     3
+    ],
+    "System design": [
+     2,
+     3
+    ],
+    "Incident response": [
+     3,
+     3
+    ],
+    "Communication": [
+     2,
+     2
+    ],
+    "Ownership": [
+     3,
+     3
+    ],
+    "Mentoring": [
+     2,
+     2
+    ],
+    "Delivery": [
+     2,
+     2
+    ]
+   }
+  },
+  "lina": {
+   "name": "Lina Moreau",
+   "title": "Software Engineer",
+   "team": "Payments",
+   "manager": "aisha",
+   "location": "Montréal",
+   "start": "2026-10-05",
+   "open": false,
+   "oo": null,
+   "workDays": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "order": 10,
+   "skills": {
+    "Java": [
+     2,
+     2
+    ],
+    "API design": [
+     3,
+     3
+    ],
+    "PCI compliance": [
+     2,
+     3
+    ],
+    "SQL": [
+     2,
+     3
+    ],
+    "Fraud tooling": [
+     3,
+     3
+    ],
+    "System design": [
+     2,
+     2
+    ],
+    "Communication": [
+     1,
+     1
+    ],
+    "Ownership": [
+     1,
+     1
+    ],
+    "Mentoring": [
+     2,
+     2
+    ],
+    "Delivery": [
+     2,
+     2
+    ]
+   }
+  },
+  "marco": {
+   "name": "Marco Bianchi",
+   "title": "QA Engineer",
+   "team": "Quality",
+   "manager": "sam",
+   "location": "Milan",
+   "start": "2025-02-03",
+   "open": false,
+   "oo": null,
+   "workDays": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "order": 25,
+   "skills": {
+    "Test automation": [
+     3,
+     3
+    ],
+    "Playwright": [
+     3,
+     3
+    ],
+    "Performance testing": [
+     3,
+     3
+    ],
+    "API testing": [
+     1,
+     1
+    ],
+    "Release management": [
+     2,
+     2
+    ],
+    "Accessibility": [
+     1,
+     1
+    ],
+    "Communication": [
+     2,
+     2
+    ],
+    "Ownership": [
+     1,
+     1
+    ],
+    "Mentoring": [
+     1,
+     1
+    ],
+    "Delivery": [
+     2,
+     2
+    ]
+   }
+  },
+  "maya": {
+   "name": "Maya Okafor",
+   "title": "Engineering Manager",
+   "team": "Platform",
+   "manager": "me",
+   "location": "Seattle",
+   "start": "2020-11-02",
+   "open": false,
+   "oo": [
+    1,
+    "10:00"
+   ],
+   "workDays": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "order": 1,
+   "skills": {
+    "Go": [
+     4,
+     4
+    ],
+    "Kubernetes": [
+     2,
+     2
+    ],
+    "Observability": [
+     3,
+     3
+    ],
+    "Terraform": [
+     2,
+     3
+    ],
+    "System design": [
+     2,
+     2
+    ],
+    "Incident response": [
+     3,
+     3
+    ],
+    "Communication": [
+     4,
+     4
+    ],
+    "Ownership": [
+     4,
+     4
+    ],
+    "Mentoring": [
+     2,
+     2
+    ],
+    "Delivery": [
+     3,
+     3
+    ]
+   }
+  },
+  "me": {
+   "name": "You",
+   "title": "Director, Product Engineering",
+   "team": "Product Engineering",
+   "manager": null,
+   "location": "Seattle",
+   "start": "2019-04-15",
+   "open": false,
+   "oo": null,
+   "workDays": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "order": 0,
+   "skills": {
+    "Domain knowledge": [
+     2,
+     3
+    ],
+    "Tooling": [
+     3,
+     4
+    ],
+    "Planning": [
+     2,
+     3
+    ],
+    "Documentation": [
+     3,
+     3
+    ],
+    "Mentoring": [
+     2,
+     2
+    ],
+    "Problem solving": [
+     3,
+     3
+    ],
+    "Communication": [
+     4,
+     4
+    ],
+    "Ownership": [
+     3,
+     3
+    ],
+    "Delivery": [
+     3,
+     3
+    ]
+   }
+  },
+  "o1": {
+   "name": null,
+   "title": "Staff Software Engineer",
+   "team": "Platform",
+   "manager": "maya",
+   "location": "Seattle",
+   "start": null,
+   "open": true,
+   "oo": null,
+   "workDays": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "order": 6
+  },
+  "o2": {
+   "name": null,
+   "title": "Senior Product Designer",
+   "team": "Design",
+   "manager": "priya",
+   "location": "San Francisco",
+   "start": null,
+   "open": true,
+   "oo": null,
+   "workDays": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "order": 17
+  },
+  "o3": {
+   "name": null,
+   "title": "Machine Learning Engineer",
+   "team": "Data",
+   "manager": "elena",
+   "location": "London",
+   "start": null,
+   "open": true,
+   "oo": null,
+   "workDays": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "order": 22
+  },
+  "o4": {
+   "name": null,
+   "title": "Senior QA Engineer",
+   "team": "Quality",
+   "manager": "sam",
+   "location": "Seattle",
+   "start": null,
+   "open": true,
+   "oo": null,
+   "workDays": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "order": 26
+  },
+  "owen": {
+   "name": "Owen Pike",
+   "title": "Software Engineer",
+   "team": "Payments",
+   "manager": "aisha",
+   "location": "Toronto",
+   "start": "2026-09-14",
+   "open": false,
+   "oo": null,
+   "workDays": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "order": 9,
+   "skills": {
+    "Java": [
+     2,
+     3
+    ],
+    "API design": [
+     2,
+     2
+    ],
+    "PCI compliance": [
+     1,
+     1
+    ],
+    "SQL": [
+     3,
+     3
+    ],
+    "Fraud tooling": [
+     1,
+     1
+    ],
+    "System design": [
+     3,
+     3
+    ],
+    "Communication": [
+     1,
+     1
+    ],
+    "Ownership": [
+     3,
+     3
+    ],
+    "Mentoring": [
+     1,
+     1
+    ],
+    "Delivery": [
+     1,
+     1
+    ]
+   }
+  },
+  "priya": {
+   "name": "Priya Natarajan",
+   "title": "Design Manager",
+   "team": "Design",
+   "manager": "me",
+   "location": "San Francisco",
+   "start": "2022-07-05",
+   "open": false,
+   "oo": [
+    3,
+    "14:00"
+   ],
+   "workDays": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "order": 14,
+   "skills": {
+    "Figma": [
+     4,
+     4
+    ],
+    "Prototyping": [
+     3,
+     4
+    ],
+    "User research": [
+     3,
+     3
+    ],
+    "Design systems": [
+     3,
+     3
+    ],
+    "Accessibility": [
+     2,
+     3
+    ],
+    "Motion": [
+     3,
+     3
+    ],
+    "Communication": [
+     2,
+     2
+    ],
+    "Ownership": [
+     2,
+     2
+    ],
+    "Mentoring": [
+     4,
+     4
+    ],
+    "Delivery": [
+     3,
+     3
+    ]
+   }
+  },
+  "ravi": {
+   "name": "Ravi Menon",
+   "title": "Data Scientist",
+   "team": "Data",
+   "manager": "elena",
+   "location": "Bengaluru",
+   "start": "2023-06-12",
+   "open": false,
+   "oo": null,
+   "workDays": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "order": 20,
+   "skills": {
+    "Python": [
+     2,
+     3
+    ],
+    "SQL": [
+     4,
+     4
+    ],
+    "Experimentation": [
+     2,
+     3
+    ],
+    "ML modeling": [
+     2,
+     2
+    ],
+    "dbt": [
+     2,
+     3
+    ],
+    "Data viz": [
+     3,
+     3
+    ],
+    "Communication": [
+     2,
+     2
+    ],
+    "Ownership": [
+     3,
+     3
+    ],
+    "Mentoring": [
+     3,
+     3
+    ],
+    "Delivery": [
+     2,
+     2
+    ]
+   }
+  },
+  "sam": {
+   "name": "Sam Adeyemi",
+   "title": "QA Manager",
+   "team": "Quality",
+   "manager": "me",
+   "location": "Seattle",
+   "start": "2022-10-17",
+   "open": false,
+   "oo": [
+    5,
+    "10:30"
+   ],
+   "workDays": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "order": 23,
+   "skills": {
+    "Test automation": [
+     4,
+     4
+    ],
+    "Playwright": [
+     3,
+     3
+    ],
+    "Performance testing": [
+     3,
+     3
+    ],
+    "API testing": [
+     2,
+     2
+    ],
+    "Release management": [
+     2,
+     2
+    ],
+    "Accessibility": [
+     3,
+     4
+    ],
+    "Communication": [
+     3,
+     3
+    ],
+    "Ownership": [
+     4,
+     4
+    ],
+    "Mentoring": [
+     4,
+     4
+    ],
+    "Delivery": [
+     3,
+     3
+    ]
+   }
+  },
+  "sofia": {
+   "name": "Sofia Lind",
+   "title": "Senior Product Designer",
+   "team": "Design",
+   "manager": "priya",
+   "location": "Stockholm",
+   "start": "2022-09-12",
+   "open": false,
+   "oo": null,
+   "workDays": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "order": 15,
+   "skills": {
+    "Figma": [
+     2,
+     3
+    ],
+    "Prototyping": [
+     3,
+     4
+    ],
+    "User research": [
+     4,
+     4
+    ],
+    "Design systems": [
+     4,
+     4
+    ],
+    "Accessibility": [
+     4,
+     4
+    ],
+    "Motion": [
+     3,
+     4
+    ],
+    "Communication": [
+     4,
+     4
+    ],
+    "Ownership": [
+     4,
+     4
+    ],
+    "Mentoring": [
+     4,
+     4
+    ],
+    "Delivery": [
+     2,
+     2
+    ]
+   }
+  },
+  "tomas": {
+   "name": "Tomás Herrera",
+   "title": "Engineering Manager",
+   "team": "Payments",
+   "manager": "me",
+   "location": "Seattle",
+   "start": "2021-01-11",
+   "open": false,
+   "oo": [
+    2,
+    "11:00"
+   ],
+   "workDays": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "order": 7,
+   "skills": {
+    "Java": [
+     3,
+     4
+    ],
+    "API design": [
+     4,
+     4
+    ],
+    "PCI compliance": [
+     3,
+     4
+    ],
+    "SQL": [
+     4,
+     4
+    ],
+    "Fraud tooling": [
+     3,
+     3
+    ],
+    "System design": [
+     4,
+     4
+    ],
+    "Communication": [
+     3,
+     3
+    ],
+    "Ownership": [
+     4,
+     4
+    ],
+    "Mentoring": [
+     2,
+     2
+    ],
+    "Delivery": [
+     3,
+     3
+    ]
+   }
+  },
+  "zoe": {
+   "name": "Zoe Clarke",
+   "title": "Analytics Engineer",
+   "team": "Data",
+   "manager": "elena",
+   "location": "London",
+   "start": "2026-08-03",
+   "open": false,
+   "oo": null,
+   "workDays": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "order": 21,
+   "skills": {
+    "Python": [
+     2,
+     3
+    ],
+    "SQL": [
+     1,
+     1
+    ],
+    "Experimentation": [
+     3,
+     3
+    ],
+    "ML modeling": [
+     3,
+     3
+    ],
+    "dbt": [
+     3,
+     4
+    ],
+    "Data viz": [
+     2,
+     2
+    ],
+    "Communication": [
+     2,
+     2
+    ],
+    "Ownership": [
+     3,
+     3
+    ],
+    "Mentoring": [
+     2,
+     2
+    ],
+    "Delivery": [
+     2,
+     2
+    ]
+   }
+  }
+ },
+ "teams": {
+  "architecture": {
+   "name": "Architecture",
+   "lead": "jonah",
+   "minAvailable": 1,
+   "skills": [
+    "System design",
+    "Cloud architecture",
+    "Security",
+    "Tech strategy",
+    "API design",
+    "Mentoring"
+   ],
+   "goals": [
+    {
+     "title": "Publish the 2027 tech strategy",
+     "owner": "jonah",
+     "progress": 0.5,
+     "status": "on"
+    },
+    {
+     "title": "Retire legacy monolith auth",
+     "owner": "jonah",
+     "progress": 0.35,
+     "status": "risk"
+    }
+   ]
+  },
+  "data": {
+   "name": "Data",
+   "lead": "elena",
+   "minAvailable": 2,
+   "skills": [
+    "Python",
+    "SQL",
+    "Experimentation",
+    "ML modeling",
+    "dbt",
+    "Data viz"
+   ],
+   "goals": [
+    {
+     "title": "Launch the experimentation platform",
+     "owner": "elena",
+     "progress": 0.6,
+     "status": "on"
+    },
+    {
+     "title": "Churn model AUC of 0.82 or higher",
+     "owner": "ravi",
+     "progress": 0.45,
+     "status": "risk"
+    },
+    {
+     "title": "Self-serve dashboards for 5 teams",
+     "owner": "zoe",
+     "progress": 0.8,
+     "status": "on"
+    }
+   ]
+  },
+  "design": {
+   "name": "Design",
+   "lead": "priya",
+   "minAvailable": 2,
+   "skills": [
+    "Figma",
+    "Prototyping",
+    "User research",
+    "Design systems",
+    "Accessibility",
+    "Motion"
+   ],
+   "goals": [
+    {
+     "title": "Ship design system v3 tokens",
+     "owner": "sofia",
+     "progress": 0.7,
+     "status": "on"
+    },
+    {
+     "title": "Run 12 usability studies",
+     "owner": "kwame",
+     "progress": 0.5,
+     "status": "risk"
+    },
+    {
+     "title": "Meet WCAG 2.2 AA on checkout",
+     "owner": "priya",
+     "progress": 0.85,
+     "status": "on"
+    }
+   ]
+  },
+  "payments": {
+   "name": "Payments",
+   "lead": "tomas",
+   "minAvailable": 4,
+   "skills": [
+    "Java",
+    "API design",
+    "PCI compliance",
+    "SQL",
+    "Fraud tooling",
+    "System design"
+   ],
+   "goals": [
+    {
+     "title": "Launch instant payouts in Canada",
+     "owner": "aisha",
+     "progress": 0.64,
+     "status": "on"
+    },
+    {
+     "title": "Lower checkout failure rate to 0.4%",
+     "owner": "ben",
+     "progress": 0.4,
+     "status": "risk"
+    },
+    {
+     "title": "Pass the PCI DSS 4.0 audit",
+     "owner": "tomas",
+     "progress": 0.9,
+     "status": "on"
+    }
+   ]
+  },
+  "platform": {
+   "name": "Platform",
+   "lead": "maya",
+   "minAvailable": 3,
+   "skills": [
+    "Go",
+    "Kubernetes",
+    "Observability",
+    "Terraform",
+    "System design",
+    "Incident response"
+   ],
+   "goals": [
+    {
+     "title": "Cut p95 API latency to 180 ms",
+     "owner": "maya",
+     "progress": 0.72,
+     "status": "on"
+    },
+    {
+     "title": "Move all services to Kubernetes 1.31",
+     "owner": "leo",
+     "progress": 0.55,
+     "status": "risk"
+    },
+    {
+     "title": "Reduce on-call pages by 30%",
+     "owner": "ines",
+     "progress": 0.8,
+     "status": "on"
+    }
+   ]
+  },
+  "quality": {
+   "name": "Quality",
+   "lead": "sam",
+   "minAvailable": 2,
+   "skills": [
+    "Test automation",
+    "Playwright",
+    "Performance testing",
+    "API testing",
+    "Release management",
+    "Accessibility"
+   ],
+   "goals": [
+    {
+     "title": "Automated test coverage at 80%",
+     "owner": "grace",
+     "progress": 0.74,
+     "status": "on"
+    },
+    {
+     "title": "Ship releases weekly",
+     "owner": "marco",
+     "progress": 0.3,
+     "status": "behind"
+    },
+    {
+     "title": "Zero Sev-1 escaped defects",
+     "owner": "sam",
+     "progress": 1,
+     "status": "done"
+    }
+   ]
+  }
+ }
+}
